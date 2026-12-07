@@ -11,6 +11,7 @@
    8. Відпочинок: перемикання фото
    9. Паралакс фото (data-parallax)
    10. Відео-«гіфки»: пауза, якщо вимкнені анімації
+   11. Вікно номера: фото, опис, бронювання з датами
    ========================================================= */
 
 // Позначка, що JS працює — тоді CSS ховає .reveal до появи
@@ -188,6 +189,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     track.addEventListener("pointerdown", (e) => {
       if (e.pointerType !== "mouse") return;
+      track.dataset.dragged = ""; // скидаємо: це поки звичайний клік
       isDown = true;
       startX = e.clientX;
       startScroll = track.scrollLeft;
@@ -196,6 +198,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.addEventListener("pointermove", (e) => {
       if (!isDown) return;
+      if (Math.abs(e.clientX - startX) > 6) track.dataset.dragged = "1"; // це перетягування, не клік
       track.scrollLeft = startScroll - (e.clientX - startX);
     });
 
@@ -367,6 +370,147 @@ document.addEventListener("DOMContentLoaded", () => {
     }, { passive: true });
 
     updateParallax();
+  }
+
+  /* ---------- 11. ВІКНО НОМЕРА ----------
+     Клік (або Enter) на картці номера відкриває <dialog> з галереєю, описом,
+     зручностями й бронюванням. Дані беруться з самої картки:
+       data-room   — папка з фото в images/rooms/
+       data-photos — скільки фото в папці (1.jpg … N.jpg)
+       .room__details — прихований блок зі зручностями й підказкою.
+     Адреса сторінки отримує #room-назва, тож посиланням на номер можна поділитися.
+     Кнопка «Забронювати» відкриває OtelMS з обраними датами (checkin, checkout). */
+  const modal = document.querySelector("[data-room-modal]");
+  const roomCards = document.querySelectorAll(".room[data-room]");
+
+  if (modal && roomCards.length) {
+    const BOOKING_URL = "https://book-guk.otelms.com/bookit_c2/step1";
+    const slidesBox = modal.querySelector("[data-room-slides]");
+    const countBox = modal.querySelector("[data-room-count]");
+    const bookForm = modal.querySelector("[data-room-book]");
+    const inDate = bookForm.querySelector('input[name="checkin"]');
+    const outDate = bookForm.querySelector('input[name="checkout"]');
+    const imgBase = document.documentElement.lang === "en" ? "../images/rooms/" : "./images/rooms/";
+    let lastFocus = null;
+
+    // Дати: не раніше сьогодні, виїзд — після заїзду
+    const iso = (d) => d.toISOString().split("T")[0];
+    const today = iso(new Date());
+    inDate.min = today;
+    outDate.min = today;
+    inDate.addEventListener("change", () => {
+      if (!inDate.value) return;
+      const next = new Date(inDate.value);
+      next.setDate(next.getDate() + 1);
+      outDate.min = iso(next);
+      if (!outDate.value || outDate.value <= inDate.value) outDate.value = iso(next);
+    });
+
+    // Лічильник фото «1 / 4»
+    const updateCount = () => {
+      const total = slidesBox.children.length;
+      const i = Math.round(slidesBox.scrollLeft / (slidesBox.clientWidth || 1)) + 1;
+      countBox.textContent = `${Math.min(i, total)} / ${total}`;
+    };
+    slidesBox.addEventListener("scroll", () => requestAnimationFrame(updateCount), { passive: true });
+
+    const goPhoto = (dir) => {
+      const w = slidesBox.clientWidth;
+      const total = slidesBox.children.length;
+      let i = Math.round(slidesBox.scrollLeft / w) + dir;
+      if (i < 0) i = total - 1;      // з першого — на останнє
+      if (i >= total) i = 0;          // з останнього — на перше
+      slidesBox.scrollTo({ left: i * w, behavior: Math.abs(dir) === 1 && i !== 0 && i !== total - 1 ? "smooth" : "instant" });
+    };
+    modal.querySelector("[data-room-photo-prev]").addEventListener("click", () => goPhoto(-1));
+    modal.querySelector("[data-room-photo-next]").addEventListener("click", () => goPhoto(1));
+
+    const openRoom = (card, updateHash = true) => {
+      const slug = card.dataset.room;
+      const photos = parseInt(card.dataset.photos || "1", 10);
+      const title = card.querySelector("h3").textContent;
+      const alt = card.querySelector(".room__media img").getAttribute("alt") || title;
+
+      // Галерея
+      slidesBox.innerHTML = "";
+      for (let n = 1; n <= photos; n++) {
+        const img = document.createElement("img");
+        img.src = `${imgBase}${slug}/${n}.jpg`;
+        img.alt = n === 1 ? alt : "";
+        img.loading = n === 1 ? "eager" : "lazy";
+        slidesBox.appendChild(img);
+      }
+      slidesBox.scrollLeft = 0;
+      modal.querySelector(".room-modal__gallery-nav").hidden = photos < 2;
+
+      // Текст
+      modal.querySelector("[data-room-title]").textContent = title;
+      modal.querySelector("[data-room-desc]").textContent = card.querySelector(".room__desc")?.textContent || "";
+      modal.querySelector("[data-room-price]").textContent = card.querySelector(".room__price")?.textContent || "";
+      const details = card.querySelector(".room__details");
+      const box = modal.querySelector("[data-room-details]");
+      box.innerHTML = "";
+      if (details) {
+        details.querySelectorAll("ul").forEach((ul) => box.appendChild(ul.cloneNode(true)));
+        modal.querySelector("[data-room-hint]").textContent = details.querySelector(".room__hint")?.textContent || "";
+      }
+
+      lastFocus = document.activeElement;
+      document.documentElement.classList.add("has-modal");
+      modal.showModal();
+      modal.querySelector(".room-modal__info").scrollTop = 0;
+      updateCount();
+      if (updateHash) history.replaceState(null, "", `#room-${slug}`);
+    };
+
+    const closeRoom = () => modal.close();
+    modal.addEventListener("close", () => {
+      document.documentElement.classList.remove("has-modal");
+      if (location.hash.startsWith("#room-")) history.replaceState(null, "", location.pathname + location.search);
+      lastFocus?.focus?.();
+    });
+    modal.querySelector("[data-room-close]").addEventListener("click", closeRoom);
+    // Клік по затемненню навколо вікна — закрити
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeRoom();
+    });
+    modal.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT") return;
+      if (e.key === "ArrowRight") goPhoto(1);
+      if (e.key === "ArrowLeft") goPhoto(-1);
+    });
+
+    roomCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        if (card.closest("[data-rooms-track]")?.dataset.dragged === "1") return; // це було перетягування
+        openRoom(card);
+      });
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openRoom(card);
+        }
+      });
+    });
+
+    // Бронювання: відкриваємо OtelMS з датами (якщо їх обрано)
+    bookForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const params = new URLSearchParams();
+      if (inDate.value) params.set("checkin", inDate.value);
+      if (outDate.value) params.set("checkout", outDate.value);
+      const q = params.toString();
+      window.open(q ? `${BOOKING_URL}?${q}` : BOOKING_URL, "_blank", "noopener");
+    });
+
+    // Посилання виду …#room-duplex одразу відкриває потрібний номер
+    const fromHash = () => {
+      const m = location.hash.match(/^#room-([a-z-]+)$/);
+      const card = m && document.querySelector(`.room[data-room="${m[1]}"]`);
+      if (card && !modal.open) openRoom(card, false);
+    };
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
   }
 
 });
