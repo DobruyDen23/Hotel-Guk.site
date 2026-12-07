@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Події в готелі GUK — Новий рік, кіновечори, йога, корпоративи</title>
+  <meta name="description" content="Афіша готелю GUK у Поляниці: новорічне святкування, щоденні кіновечори, йога, вечері біля каміна й корпоративи.">
+
+  <!-- Мовні версії сторінки (для Google) -->
+  <link rel="alternate" hreflang="uk" href="events.html">
+  <link rel="alternate" hreflang="en" href="en/events.html">
+
+  <!-- Стилі: ті самі, що й на головній, + css/pages.css для блоків підсторінок -->
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/footer.css">
+
+  <script src="js/main.js" defer></script>
+
+  <!-- Тема вмикається ДО відмальовки сторінки (див. index.html) -->
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (saved === "dark" || (!saved && prefersDark)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!--
+    ПОДІЇ — окрема сторінка (events.html)
+    Блоки пронумеровані П01…П05. Стилі блоків — css/pages.css.
+    Шапка, мобільне меню й футер — копія з index.html.
+    Змінили меню чи футер на головній — змініть і тут (а також на інших підсторінках).
+  -->
+
+  <!-- =====================================================
+       00. ШАПКА САЙТУ
+       Стилі: css/header.css
+       Логіка (прокрутка, мобільне меню): js/main.js
+       ===================================================== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+
+      <!-- Логотип -->
+      <a class="logo" href="index.html" aria-label="Готель GUK — на головну">
+        <!-- Іконка: силует гір (можна замінити на справжній логотип) -->
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M2 26 L12 10 L18 19 L22 14 L30 26 Z" stroke-linejoin="round"/>
+        </svg>
+        <span>GUK</span>
+      </a>
+
+      <!-- Навігація (десктоп) -->
+      <nav class="nav" aria-label="Головне меню">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html#rooms">Номери</a></li>
+          <li><a class="nav__link" href="restaurant.html">Ресторан</a></li>
+          <li><a class="nav__link" href="spa.html">SPA</a></li>
+          <li><a class="nav__link" href="events.html" aria-current="page">Події</a></li>
+          <li><a class="nav__link" href="index.html#location">Контакти</a></li>
+        </ul>
+      </nav>
+
+      <!-- Дії справа -->
+      <div class="header__actions">
+        <a class="header__phone" href="tel:+380988270243">+38 098 827 02 43</a>
+
+        <!-- Перемикач мови (стилі: header.css → «Перемикач мови») -->
+        <nav class="lang-switch" aria-label="Мова сайту">
+          <a href="events.html" aria-current="true" lang="uk">UA</a>
+          <a href="en/events.html" lang="en">EN</a>
+        </nav>
+
+        <!-- Перемикач теми (стилі: header.css → «Перемикач теми») -->
+        <button class="theme-toggle" type="button" aria-label="Увімкнути темну тему" aria-pressed="false"
+                data-label-dark="Увімкнути темну тему" data-label-light="Увімкнути світлу тему">
+          <!-- Місяць: видно у світлій темі -->
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>
+          </svg>
+          <!-- Сонце: видно в темній темі -->
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </svg>
+        </button>
+
+        <a class="btn btn--small btn--book" href="https://book-guk.otelms.com" target="_blank" rel="noopener">Забронювати</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="menu-toggle__icon" aria-hidden="true"></span>
+          <span class="menu-toggle__text">Меню</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+    <!-- Мобільне меню (відкривається кнопкою «Меню») -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <div class="menu__top">
+      <span class="logo">GUK</span>
+      <button class="menu__close" type="button">Закрити ✕</button>
+    </div>
+    <ul class="menu__list">
+      <li><a href="index.html#about">Про нас</a></li>
+      <li><a href="index.html#rooms">Номери</a></li>
+      <li><a href="restaurant.html">Ресторан</a></li>
+      <li><a href="spa.html">SPA і відпочинок</a></li>
+      <li><a href="events.html">Події</a></li>
+      <li><a href="index.html#reviews">Відгуки</a></li>
+      <li><a href="index.html#location">Контакти</a></li>
+    </ul>
+    <div class="menu__footer">
+      <nav class="lang-switch lang-switch--menu" aria-label="Мова сайту">
+        <a href="events.html" aria-current="true" lang="uk">Українська</a>
+        <a href="en/events.html" lang="en">English</a>
+      </nav>
+      <a href="tel:+380988270243">+38 098 827 02 43</a>
+      <a href="mailto:cottageguk@gmail.com">cottageguk@gmail.com</a>
+      <a class="btn btn--light" href="https://book-guk.otelms.com" target="_blank" rel="noopener">Забронювати номер</a>
+    </div>
+  </div>
+
+
+  <main id="top">
+
+    <!-- =====================================================
+         П01. ГОЛОВНИЙ ЕКРАН СТОРІНКИ
+         Стилі: css/pages.css → «П01. ГОЛОВНИЙ ЕКРАН ПІДСТОРІНКИ»
+         ===================================================== -->
+    <section class="page-hero">
+      <img class="page-hero__bg photo" src="./images/rest/fireplace-evening.jpg" alt="Вечір із гітарою біля каміна">
+      <div class="container page-hero__inner">
+        <span class="label">Афіша</span>
+        <h1>Події <em>в GUK</em></h1>
+        <p class="page-hero__lead">Свята, кіновечори, йога й вечори біля каміна — у ритмі гір.</p>
+        <div class="page-hero__actions">
+          <a class="btn btn--light" href="tel:+380988270243">Дізнатися деталі</a>
+          <a class="page-hero__link" href="https://t.me/gukpeople" target="_blank" rel="noopener">Анонси в Telegram</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         П02. НАЙБЛИЖЧА ПОДІЯ — велика картка з відео
+         Стилі: css/home.css → «09. ПРОПОЗИЦІЇ» (.offer--big) + css/pages.css
+         TODO: коли будуть дати й ціни — дописати в .event-meta.
+         ===================================================== -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="label reveal">01 · Найближче</span>
+            <h2 class="reveal">Новий рік <em>у горах</em></h2>
+          </div>
+        </div>
+        <article class="offer offer--big event-feature reveal">
+          <div class="offer__media">
+            <video class="photo" src="./images/leisure/new-year.mp4" poster="./images/leisure/new-year-poster.jpg"
+                   autoplay muted loop playsinline preload="metadata" aria-label="Новорічне святкування в GUK"></video>
+          </div>
+          <div class="offer__body">
+            <span class="label">Святкування</span>
+            <h3>Незабутній Новий рік</h3>
+            <p>Новорічне святкування із сучасним рок-гуртом і смачною гастровечерею.</p>
+            <ul class="event-meta">
+              <li>Дата, програма й вартість — уточнюйте за телефоном</li>
+            </ul>
+            <a class="btn btn--dark" href="tel:+380988270243">Забронювати місце</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         П03. ЩОТИЖНЯ — постійні події
+         Стилі: css/pages.css → «П03. КАРТКИ»
+         ===================================================== -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="label reveal">02 · Щотижня</span>
+            <h2 class="reveal">Те, що <em>завжди</em> поруч</h2>
+          </div>
+        </div>
+        <div class="cards">
+          <article class="card reveal">
+            <div class="card__media"><img class="photo" src="./images/leisure/movie-night.jpg" alt="Кіновечір у конференц-залі" loading="lazy"></div>
+            <span class="label">Щодня · 20:00–22:00</span>
+            <h3>Кіновечір</h3>
+            <p>Фільм на великому екрані в конференц-залі — щовечора.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__media"><img class="photo" src="./images/leisure/yoga-2.jpg" alt="Заняття йогою" loading="lazy"></div>
+            <span class="label">Тричі на тиждень · 10:00–11:00</span>
+            <h3>Йога</h3>
+            <p>Ранкова практика, щоб знайти гармонію душі й тіла.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card__media"><img class="photo" src="./images/rest/restaurant.jpg" alt="Святково накритий стіл у ресторані" loading="lazy"></div>
+            <span class="label">Вечори</span>
+            <h3>Вечеря біля каміна</h3>
+            <p>Вечеря, вогонь каміну і легка жива музика.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         П04. ДЛЯ КОМПАНІЙ — корпоративи, тімбілдинги, свята
+         Стилі: css/pages.css → «П02. ТЕКСТ І ФОТО» + «П05. ІНФОРМАЦІЯ»
+         ===================================================== -->
+    <section class="section">
+      <div class="container split split--top">
+        <div class="split__text">
+          <span class="label reveal">03 · Для компаній</span>
+          <h2 class="reveal">Свято <em>під ключ</em></h2>
+          <p class="reveal">Корпоративи, тімбілдинги й дні народження. Ресторан, зал і проживання для всієї компанії — в одному місці.</p>
+          <a class="link-arrow reveal" href="tel:+380988270243">Обговорити подію</a>
+        </div>
+        <dl class="info-list reveal">
+          <div><dt>Зал</dt><dd>Зал для практик і конференцій</dd></div>
+          <div><dt>Ресторан</dt><dd>Камінна зала й тераса з видом на гори</dd></div>
+          <div><dt>Проживання</dt><dd>Номери в готелі й котедж до 20 гостей</dd></div>
+          <div><dt>Групи</dt><dd>Від 20 осіб — окремі умови</dd></div>
+          <div><dt>Військовим</dt><dd>Знижка 10%</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         П05. АФІША ОНОВЛЮЄТЬСЯ — посилання на соцмережі
+         Стилі: css/pages.css → «П07. ЗАКЛИК»
+         ===================================================== -->
+    <section class="cta-band">
+      <div class="container cta-band__inner">
+        <h2 class="reveal">Афіша <em>оновлюється</em></h2>
+        <div class="cta-band__actions reveal">
+          <a class="btn btn--light" href="https://t.me/gukpeople" target="_blank" rel="noopener">Telegram</a>
+          <a class="link-arrow" href="https://www.instagram.com/hotel.guk/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       13. ФУТЕР — фото, великий заклик і величезне слово «ГУК»
+       Стилі: css/footer.css
+       ===================================================== -->
+  <footer class="footer">
+    <img class="footer__bg photo" src="./images/footermain2.jpeg" alt="" loading="lazy">
+
+    <div class="container">
+
+      <!-- Заклик -->
+      <div class="footer__cta">
+        <p class="label">Поляниця · Карпати</p>
+        <h2>Приїжджайте <em>в тишу.</em></h2>
+        <a class="btn btn--light" href="https://book-guk.otelms.com" target="_blank" rel="noopener">Забронювати</a>
+      </div>
+
+      <div class="footer__grid">
+        <div>
+          <p class="footer__title">Адреса</p>
+          <p class="footer__text">с. Поляниця, урочище Стаїще, 265</p>
+        </div>
+        <div>
+          <p class="footer__title">Контакти</p>
+          <ul class="footer__list">
+            <li><a href="tel:+380988270243">+38 098 827 02 43</a></li>
+            <li><a href="mailto:cottageguk@gmail.com">cottageguk@gmail.com</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__title">Сайт</p>
+          <ul class="footer__list">
+            <li><a href="index.html#rooms">Номери</a></li>
+            <li><a href="restaurant.html">Ресторан</a></li>
+            <li><a href="spa.html">SPA і відпочинок</a></li>
+            <li><a href="events.html">Події</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__title">Соцмережі</p>
+          <ul class="footer__list">
+            <li><a href="https://www.instagram.com/hotel.guk/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.tiktok.com/@hotelguk" target="_blank" rel="noopener">TikTok</a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=61578776565985" target="_blank" rel="noopener">Facebook</a></li>
+             <li><a href="https://t.me/gukpeople" target="_blank" rel="noopener">Telegram</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© <span id="year">2026</span> Готель «GUK»</p>
+        <a href="#top">Нагору ↑</a>
+      </div>
+    </div>
+
+    <!-- Величезне слово на всю ширину -->
+    <p class="footer__wordmark" aria-hidden="true">GUK</p>
+  </footer>
+
+</body>
+</html>

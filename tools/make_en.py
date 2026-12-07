@@ -1,7 +1,9 @@
 """
 ГЕНЕРАТОР АНГЛІЙСЬКОЇ ВЕРСІЇ
 ---------------------------------------------------------
-Бере index.html (українська) і створює en/index.html.
+Бере українські сторінки (index.html, restaurant.html, spa.html, events.html)
+і створює англійські в папці en/ з тими самими назвами.
+Словник T спільний для всіх сторінок.
 Коментарі в HTML лишаються українською.
 
 Як користуватися (з папки сайту):
@@ -17,8 +19,8 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "index.html"
-DST = ROOT / "en" / "index.html"
+# Сторінки, які перекладаються. Нова сторінка → додати її назву сюди.
+PAGES = ["index.html", "restaurant.html", "spa.html", "events.html"]
 
 T = {
     'Камінна зала з кріслами й лижним спорядженням': 'The fireplace hall with armchairs and ski gear',
@@ -76,7 +78,6 @@ T = {
     'Сушарка для лиж': 'Ski drying room',
     'Окреме приміщення для спорядження й одягу.': 'A separate room for gear and clothing.',
     '06 · Пропозиції': '06 · Offers',
-    'Уточнити умови': 'Ask about terms',
     '08 · Як нас знайти': '08 · Getting here',
     'Поляниця, <em>урочище</em> Стаїще': 'Polianytsia, <em>Staishche</em> tract',
     '<dt>Адреса</dt>': '<dt>Address</dt>',
@@ -102,10 +103,7 @@ T = {
     '<p class="footer__title">Соцмережі</p>': '<p class="footer__title">Follow</p>',
     'Готель «GUK»': 'Hotel GUK',
     'Нагору ↑': 'Back to top ↑',
-    '>Дім<': '>The house<',
     '>Номери<': '>Rooms<',
-    '>Відпочинок<': '>Unwind<',
-    '>Пропозиції<': '>Offers<',
     '>Контакти<': '>Contact<',
     'Тиша, <em>що чекає</em> поруч з&nbsp;Буковелем': 'Mountain quiet, <em>right next</em> to&nbsp;Bukovel',
     'Готель GUK у Карпатах': 'Hotel GUK in the Carpathians',
@@ -355,44 +353,188 @@ T = {
     '<li>45–50 м²</li>': '<li>45–50 m²</li>',
     '<li>55 м²</li>': '<li>55 m²</li>',
     '<li>180 м²</li>': '<li>180 m²</li>',
+    # ---------- Підсторінки: Ресторан, SPA, Події ----------
+    'Готель GUK — на головну': 'Hotel GUK — home',
+    '>SPA і відпочинок<': '>SPA &amp; leisure<',
+    '>Ресторан<': '>Restaurant<',
+    '>Події<': '>Events<',
+    'Усе про SPA і відпочинок': 'All about SPA &amp; leisure',
+    'Усі події': 'All events',
+    'Уточнюйте за телефоном': 'Call us for details',
+    'Зателефонувати': 'Call us',
+    'Ресторан GUK — карпатська кухня в Поляниці, біля Буковеля': 'GUK Restaurant — Carpathian cuisine in Polianytsia, near Bukovel',
+    'Ресторан готелю GUK у Поляниці: карпатська й домашня кухня, сніданки шведською лінією, камінна зала й тераса з видом на гори.': 'The GUK hotel restaurant in Polianytsia: Carpathian home cooking, buffet breakfasts, a fireplace hall and a terrace with mountain views.',
+    'Святково накритий стіл у ресторані GUK': 'A festive table at the GUK restaurant',
+    'Домашня кухня <em>з видом</em> на гори': 'Home cooking <em>with a view</em> of the mountains',
+    'Ресторан на першому поверсі готелю: камінна зала взимку, тераса біля басейну влітку.': 'The restaurant is on the hotel’s ground floor: a fireplace hall in winter, a poolside terrace in summer.',
+    'Забронювати столик': 'Book a table',
+    'Меню й години роботи': 'Menu &amp; opening hours',
+    '01 · Про ресторан': '01 · The restaurant',
+    'Карпатські страви, <em>як удома</em>': 'Carpathian food, <em>just like home</em>',
+    'Готуємо карпатську й домашню кухню. Зранку — сніданок шведською лінією, вдень і ввечері — страви з меню. Взимку збираємося біля каміна, влітку — на терасі з видом на гори.': 'We cook Carpathian and home-style food. Mornings start with a buffet breakfast; lunch and dinner are à la carte. In winter we gather by the fire, in summer on the terrace overlooking the mountains.',
+    'Люстра із сухоцвітів у залі ресторану': 'A dried-flower chandelier in the restaurant',
+    '02 · Кухня': '02 · Our food',
+    'Що найчастіше <em>хвалять</em> гості': 'What guests <em>rave</em> about',
+    '>Борщ<': '>Borscht<',
+   
+    '>Банош<': '>Banosh<',
+    '>Узвар<': '>Uzvar<',
+    'Млинці з вишнями й маком': 'Pancakes with cherries and poppy seeds',
+    '«Борщ — найкращий у всьому Буковелі!» — Aleksa W., Google': '“The best borscht in all of Bukovel!” — Aleksa W., Google',
+    '«Банош — найніжніший, це щось неймовірне!» — Svitlana, Booking.com': '“The banosh is so tender — simply incredible!” — Svitlana, Booking.com',
+    "«Обов'язково спробуйте узвар — він повертає в дитинство». — Руслан П., Google": '“Be sure to try the uzvar — it takes you back to childhood.” — Ruslan P., Google',
+    'Зі сніданку — «то любов». — Margarita, Google': 'From the breakfast buffet — “pure love.” — Margarita, Google',
+    'Запечена форель з лимоном на бортику басейну': 'Baked trout with lemon by the pool',
+    'Курка з молодою картоплею на терасі': 'Chicken with new potatoes on the terrace',
+    'Коктейль з вишенькою': 'A cocktail with a cherry',
+    'Картопля фрі з кетчупом': 'Fries with ketchup',
+    'Меню ресторану GUK': 'The GUK restaurant menu',
+    '03 · Меню': '03 · Menu',
+    'Сніданки, обіди <em>й вечері</em>': 'Breakfast, lunch <em>and dinner</em>',
+    "Повне меню з цінами скоро з'явиться на сайті. Поки що підкажемо страви дня й забронюємо столик за телефоном.": 'The full menu with prices is coming to the site soon. Meanwhile, call us for today’s dishes and to book a table.',
+    '<dt>Сніданок</dt>': '<dt>Breakfast</dt>',
+    'Шведська лінія. Для гостей готелю взимку входить у проживання.': 'Buffet. Included for hotel guests in winter.',
+    '<dt>Години роботи</dt>': '<dt>Opening hours</dt>',
+    '<dt>Де</dt>': '<dt>Where</dt>',
+    'Перший поверх готелю, камінна зала й тераса': 'Hotel ground floor, fireplace hall and terrace',
+    '<dt>Свята й банкети</dt>': '<dt>Parties &amp; banquets</dt>',
+    'Дні народження, корпоративи, святкові вечері. Групам від 20 осіб — окремі умови.': 'Birthdays, corporate events and festive dinners. Special terms for groups of 20+.',
+    '04 · Відгуки': '04 · Reviews',
+    'Гості <em>про кухню</em>': 'Guests <em>on our food</em>',
+    'оцінка ресторану в Google': 'restaurant rating on Google',
+    'Ресторан із панорамним видом на гори, дуже затишно. Персонал привітний і турботливий — відчула себе як удома.': 'A restaurant with a panoramic mountain view — so cosy. Warm, caring staff; I felt right at home.',
+    'Дуже атмосферний ресторан із цікавою історією та неймовірно смачною домашньою кухнею.': 'A very atmospheric restaurant with an interesting story and incredibly tasty home cooking.',
+    'Хороша кухня, чисто, гарний вид.': 'Good food, spotless, a beautiful view.',
+    'Дарья M. · Google': 'Daria M. · Google',
+    'Забронюйте <em>столик</em>': 'Book <em>a table</em>',
+    'Події в ресторані': 'Events at the restaurant',
+    'SPA і відпочинок у готелі GUK — джакузі, сауна, чан, басейн': 'SPA &amp; leisure at Hotel GUK — jacuzzi, sauna, hot tub, pool',
+    'Джакузі з видом на гори, сауна, чан і відкритий басейн у готелі GUK у Поляниці, біля Буковеля.': 'A jacuzzi with mountain views, a sauna, a hot tub and an outdoor pool at Hotel GUK in Polianytsia, near Bukovel.',
+    'Засніжені гори над Поляницею': 'Snowy mountains above Polianytsia',
+    '<span class="label">SPA і відпочинок</span>': '<span class="label">SPA &amp; leisure</span>',
+    'Тепло, вода <em>і тиша</em>': 'Warmth, water <em>and quiet</em>',
+    'Джакузі, сауна, чан і басейн — прямо на території готелю, у кількох кроках від номера.': 'Jacuzzi, sauna, hot tub and pool — right on the hotel grounds, a few steps from your room.',
+    'Забронювати сауну чи чан': 'Book the sauna or hot tub',
+    'Розклад і ціни': 'Schedule &amp; prices',
+    '01 · Що є в готелі': '01 · At the hotel',
+    'Після схилів — <em>у тепло</em>': 'From the slopes <em>to the warmth</em>',
+    '<span class="label">Цілий рік</span>': '<span class="label">All year</span>',
+    '<span class="label">Теплий сезон</span>': '<span class="label">Warm season</span>',
+    '<span class="label">Розклад</span>': '<span class="label">Schedule</span>',
+    '<span class="label">Вечори</span>': '<span class="label">Evenings</span>',
+    '<h3>Джакузі</h3>': '<h3>Jacuzzi</h3>',
+    '<h3>Басейн</h3>': '<h3>Pool</h3>',
+    '<h3>Сауна</h3>': '<h3>Sauna</h3>',
+    '<h3>Чан</h3>': '<h3>Hot tub</h3>',
+    '<h3>Зал для практик</h3>': '<h3>Practice hall</h3>',
+    'Гаряча вода просто неба й гори навколо. Узимку працює щодня з 18:00 до 22:00 і входить у проживання.': 'Hot water under the open sky with mountains all around. In winter it’s open daily 18:00–22:00 and included in your stay.',
+    'Відкритий басейн перед готелем GUK на заході сонця': 'The outdoor pool in front of Hotel GUK at sunset',
+    'Відкритий басейн із підігрівом, шезлонги й тераса. Узимку басейн не працює.': 'A heated outdoor pool, sun loungers and a terrace. The pool is closed in winter.',
+    'Гаряча купіль просто неба — особливо гарно ввечері, коли падає сніг.': 'An open-air hot tub — especially lovely in the evening, when the snow is falling.',
+    'Йога тричі на тиждень з 10:00 до 11:00. Зал можна взяти для власних занять чи тімбілдингу.': 'Yoga three times a week, 10:00–11:00. You can also book the hall for your own classes or team-building.',
+    'Крісла біля вогню після катання, а влітку — мангальна зона на свіжому повітрі.': 'Armchairs by the fire after skiing, and in summer — an open-air barbecue area.',
+    '02 · Розклад і ціни': '02 · Schedule &amp; prices',
+    'Коли <em>і скільки</em>': 'When <em>and how much</em>',
+    'Сауну й чан бронюйте заздалегідь за телефоном — підготуємо до вашого часу.': 'Book the sauna and hot tub in advance by phone — we’ll have them ready for you.',
+    '<dt>Джакузі</dt>': '<dt>Jacuzzi</dt>',
+    '<dt>Басейн</dt>': '<dt>Pool</dt>',
+    '<dt>Сауна</dt>': '<dt>Sauna</dt>',
+    '<dt>Чан</dt>': '<dt>Hot tub</dt>',
+    '<dt>Йога</dt>': '<dt>Yoga</dt>',
+    'Узимку щодня 18:00–22:00, входить у проживання': 'In winter daily 18:00–22:00, included in your stay',
+    'Теплий сезон. Узимку не працює': 'Warm season. Closed in winter',
+    'Ціну й вільний час уточнюйте за телефоном': 'Call us for prices and free slots',
+    'Тричі на тиждень, 10:00–11:00': 'Three times a week, 10:00–11:00',
+    'Відпочинок, <em>що лікує</em> втому': 'Rest <em>that melts</em> away fatigue',
+    'Події в готелі GUK — Новий рік, кіновечори, йога, корпоративи': 'Events at Hotel GUK — New Year, movie nights, yoga, corporate events',
+    'Афіша готелю GUK у Поляниці: новорічне святкування, щоденні кіновечори, йога, вечері біля каміна й корпоративи.': 'What’s on at Hotel GUK in Polianytsia: New Year celebrations, nightly movie nights, yoga, fireside dinners and corporate events.',
+    '<span class="label">Афіша</span>': '<span class="label">What’s on</span>',
+    'Події <em>в GUK</em>': 'Events <em>at GUK</em>',
+    'Свята, кіновечори, йога й вечори біля каміна — у ритмі гір.': 'Celebrations, movie nights, yoga and fireside evenings — at a mountain pace.',
+    'Дізнатися деталі': 'Get the details',
+    'Анонси в Telegram': 'Announcements on Telegram',
+    '01 · Найближче': '01 · Coming up',
+    'Новий рік <em>у горах</em>': 'New Year <em>in the mountains</em>',
+    'Дата, програма й вартість — уточнюйте за телефоном': 'Date, programme and price — call us for details',
+    'Забронювати місце': 'Reserve a spot',
+    '02 · Щотижня': '02 · Every week',
+    'Те, що <em>завжди</em> поруч': 'Always <em>on hand</em>',
+    'Щодня · 20:00–22:00': 'Daily · 20:00–22:00',
+    'Фільм на великому екрані в конференц-залі — щовечора.': 'A film on the big screen in the conference hall — every evening.',
+    'Тричі на тиждень · 10:00–11:00': 'Three times a week · 10:00–11:00',
+    'Ранкова практика, щоб знайти гармонію душі й тіла.': 'A morning practice to bring body and mind into harmony.',
+    '<h3>Вечеря біля каміна</h3>': '<h3>Fireside dinner</h3>',
+    '03 · Для компаній': '03 · For groups',
+    'Свято <em>під ключ</em>': 'Turnkey <em>celebrations</em>',
+    'Корпоративи, тімбілдинги й дні народження. Ресторан, зал і проживання для всієї компанії — в одному місці.': 'Corporate events, team-building and birthdays. Restaurant, hall and rooms for the whole group — all in one place.',
+    'Обговорити подію': 'Plan your event',
+    '<dt>Зал</dt>': '<dt>Hall</dt>',
+    '<dt>Ресторан</dt>': '<dt>Restaurant</dt>',
+    '<dt>Проживання</dt>': '<dt>Rooms</dt>',
+    '<dt>Групи</dt>': '<dt>Groups</dt>',
+    '<dt>Військовим</dt>': '<dt>Military</dt>',
+    'Зал для практик і конференцій</dd>': 'Practice and conference hall</dd>',
+    'Камінна зала й тераса з видом на гори': 'Fireplace hall and a terrace with mountain views',
+    'Номери в готелі й котедж до 20 гостей': 'Hotel rooms and a cottage for up to 20 guests',
+    'Від 20 осіб — окремі умови': 'Special terms for 20+ people',
+    'Знижка 10%</dd>': '10% discount</dd>',
+    'Афіша <em>оновлюється</em>': 'New events <em>coming soon</em>',
+    "Дерев'яна сауна, щоб прогрітися після схилів.": 'A wooden sauna to warm up after the slopes.',
 }
 
-html = open(SRC, encoding="utf-8").read()
+found = {src: 0 for src in T}   # скільки разів фразу знайдено на всіх сторінках
+cyr_left = set()
 
-# 1. Ховаємо коментарі, щоб не перекладати їх
-comments = []
-def stash(m):
-    comments.append(m.group(0))
-    return f"\x00{len(comments)-1}\x00"
-html = re.sub(r"<!--.*?-->", stash, html, flags=re.S)
 
-# 2. Переклад: довші фрази першими; пробіли/переноси в оригіналі — гнучкі
-for src in sorted(T, key=len, reverse=True):
-    pattern = r"\s+".join(re.escape(part) for part in src.split())
-    html, n = re.subn(pattern, lambda m, d=T[src]: d, html)
+def translate(page):
+    html = open(ROOT / page, encoding="utf-8").read()
+
+    # 1. Ховаємо коментарі, щоб не перекладати їх
+    comments = []
+    def stash(m):
+        comments.append(m.group(0))
+        return f"\x00{len(comments)-1}\x00"
+    html = re.sub(r"<!--.*?-->", stash, html, flags=re.S)
+
+    # 2. Переклад: довші фрази першими; пробіли/переноси в оригіналі — гнучкі
+    for src in sorted(T, key=len, reverse=True):
+        pattern = r"\s+".join(re.escape(part) for part in src.split())
+        html, n = re.subn(pattern, lambda m, d=T[src]: d, html)
+        found[src] += n
+
+    # Ціни номерів: «від 3 000 ₴ / ніч» → «from 3,000 ₴ / night»
+    html = re.sub(r"від (\d+) (\d{3}) ₴ / ніч", r"from \1,\2 ₴ / night", html)
+
+    # 3. Шляхи: сторінка лежить у папці en/
+    html = html.replace('<html lang="uk">', '<html lang="en">')
+    html = html.replace('href="css/', 'href="../css/').replace('src="js/', 'src="../js/')
+    # Фото й відео лежать у корені сайту, а сторінка — у папці en/
+    for attr in ("src", "poster"):
+        html = html.replace(f'{attr}="./images/', f'{attr}="../images/').replace(f'{attr}="images/', f'{attr}="../images/')
+    html = html.replace(f'hreflang="uk" href="{page}"', f'hreflang="uk" href="../{page}"')
+    html = html.replace(f'hreflang="en" href="en/{page}"', f'hreflang="en" href="{page}"')
+    # Перемикач мови: українська — на рівень вище, англійська — поточна
+    html = html.replace(f'<a href="{page}" aria-current="true" lang="uk">', f'<a href="../{page}" lang="uk">')
+    html = html.replace(f'<a href="en/{page}" lang="en">', f'<a href="{page}" aria-current="true" lang="en">')
+
+    # 4. Повертаємо коментарі
+    html = re.sub(r"\x00(\d+)\x00", lambda m: comments[int(m.group(1))], html)
+
+    (ROOT / "en").mkdir(exist_ok=True)
+    open(ROOT / "en" / page, "w", encoding="utf-8").write(html)
+
+    # Перевірка: чи лишилась кирилиця у видимому тексті
+    visible = re.sub(r"<!--.*?-->", "", html, flags=re.S)
+    for x in re.findall(r"[^<>\"]*[А-Яа-яЇїІіЄєҐґ][^<>\"]*", visible):
+        if x.strip():
+            cyr_left.add(f"{page}: {x.strip()}" if x.strip() != "Українська" else "Українська")
+
+
+for page in PAGES:
+    if (ROOT / page).exists():
+        translate(page)
+
+for src, n in found.items():
     if n == 0:
         print("NOT FOUND:", src[:60])
-
-# Ціни номерів: «від 3 000 ₴ / ніч» → «from 3,000 ₴ / night»
-html = re.sub(r"від (\d+) (\d{3}) ₴ / ніч", r"from \1,\2 ₴ / night", html)
-
-# 3. Шляхи: сторінка лежить у папці en/
-html = html.replace('<html lang="uk">', '<html lang="en">')
-html = html.replace('href="css/', 'href="../css/').replace('src="js/', 'src="../js/')
-# Фото й відео лежать у корені сайту, а сторінка — у папці en/
-for attr in ("src", "poster"):
-    html = html.replace(f'{attr}="./images/', f'{attr}="../images/').replace(f'{attr}="images/', f'{attr}="../images/')
-html = html.replace('hreflang="uk" href="index.html"', 'hreflang="uk" href="../index.html"')
-html = html.replace('hreflang="en" href="en/index.html"', 'hreflang="en" href="index.html"')
-html = html.replace('<a href="index.html" aria-current="true" lang="uk">', '<a href="../index.html" lang="uk">')
-html = html.replace('<a href="en/index.html" lang="en">', '<a href="index.html" aria-current="true" lang="en">')
-
-# 4. Повертаємо коментарі
-html = re.sub(r"\x00(\d+)\x00", lambda m: comments[int(m.group(1))], html)
-
-open(DST, "w", encoding="utf-8").write(html)
-
-# Перевірка: чи лишилась кирилиця у видимому тексті
-visible = re.sub(r"<!--.*?-->", "", html, flags=re.S)
-left = sorted(set(re.findall(r"[^<>\"]*[А-Яа-яЇїІіЄєҐґ][^<>\"]*", visible)))
-print("Cyrillic left:", [x.strip() for x in left if x.strip()])
+print("Cyrillic left:", sorted(cyr_left))

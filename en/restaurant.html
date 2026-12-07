@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GUK Restaurant — Carpathian cuisine in Polianytsia, near Bukovel</title>
+  <meta name="description" content="The GUK hotel restaurant in Polianytsia: Carpathian home cooking, buffet breakfasts, a fireplace hall and a terrace with mountain views.">
+
+  <!-- Мовні версії сторінки (для Google) -->
+  <link rel="alternate" hreflang="uk" href="../restaurant.html">
+  <link rel="alternate" hreflang="en" href="restaurant.html">
+
+  <!-- Стилі: ті самі, що й на головній, + css/pages.css для блоків підсторінок -->
+  <link rel="stylesheet" href="../css/fonts.css">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/footer.css">
+
+  <script src="../js/main.js" defer></script>
+
+  <!-- Тема вмикається ДО відмальовки сторінки (див. index.html) -->
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (saved === "dark" || (!saved && prefersDark)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!--
+    РЕСТОРАН — окрема сторінка (restaurant.html)
+    Блоки пронумеровані Р01…Р07. Стилі блоків — css/pages.css.
+    Шапка, мобільне меню й футер — копія з index.html.
+    Змінили меню чи футер на головній — змініть і тут (а також на інших підсторінках).
+  -->
+
+  <!-- =====================================================
+       00. ШАПКА САЙТУ
+       Стилі: css/header.css
+       Логіка (прокрутка, мобільне меню): js/main.js
+       ===================================================== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+
+      <!-- Логотип -->
+      <a class="logo" href="index.html" aria-label="Hotel GUK — home">
+        <!-- Іконка: силует гір (можна замінити на справжній логотип) -->
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M2 26 L12 10 L18 19 L22 14 L30 26 Z" stroke-linejoin="round"/>
+        </svg>
+        <span>GUK</span>
+      </a>
+
+      <!-- Навігація (десктоп) -->
+      <nav class="nav" aria-label="Main menu">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html#rooms">Rooms</a></li>
+          <li><a class="nav__link" href="restaurant.html" aria-current="page">Restaurant</a></li>
+          <li><a class="nav__link" href="spa.html">SPA</a></li>
+          <li><a class="nav__link" href="events.html">Events</a></li>
+          <li><a class="nav__link" href="index.html#location">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Дії справа -->
+      <div class="header__actions">
+        <a class="header__phone" href="tel:+380988270243">+38 098 827 02 43</a>
+
+        <!-- Перемикач мови (стилі: header.css → «Перемикач мови») -->
+        <nav class="lang-switch" aria-label="Site language">
+          <a href="../restaurant.html" lang="uk">UA</a>
+          <a href="restaurant.html" aria-current="true" lang="en">EN</a>
+        </nav>
+
+        <!-- Перемикач теми (стилі: header.css → «Перемикач теми») -->
+        <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"
+                data-label-dark="Switch to dark theme" data-label-light="Switch to light theme">
+          <!-- Місяць: видно у світлій темі -->
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>
+          </svg>
+          <!-- Сонце: видно в темній темі -->
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </svg>
+        </button>
+
+        <a class="btn btn--small btn--book" href="https://book-guk.otelms.com" target="_blank" rel="noopener">Book now</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="menu-toggle__icon" aria-hidden="true"></span>
+          <span class="menu-toggle__text">Menu</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+    <!-- Мобільне меню (відкривається кнопкою «Меню») -->
+  <div class="menu" id="menu" aria-hidden="true">
+    <div class="menu__top">
+      <span class="logo">GUK</span>
+      <button class="menu__close" type="button">Close ✕</button>
+    </div>
+    <ul class="menu__list">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#rooms">Rooms</a></li>
+      <li><a href="restaurant.html">Restaurant</a></li>
+      <li><a href="spa.html">SPA &amp; leisure</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="index.html#reviews">Reviews</a></li>
+      <li><a href="index.html#location">Contact</a></li>
+    </ul>
+    <div class="menu__footer">
+      <nav class="lang-switch lang-switch--menu" aria-label="Site language">
+        <a href="../restaurant.html" lang="uk">Українська</a>
+        <a href="restaurant.html" aria-current="true" lang="en">English</a>
+      </nav>
+      <a href="tel:+380988270243">+38 098 827 02 43</a>
+      <a href="mailto:cottageguk@gmail.com">cottageguk@gmail.com</a>
+      <a class="btn btn--light" href="https://book-guk.otelms.com" target="_blank" rel="noopener">Book a room</a>
+    </div>
+  </div>
+
+
+  <main id="top">
+
+    <!-- =====================================================
+         Р01. ГОЛОВНИЙ ЕКРАН СТОРІНКИ
+         Стилі: css/pages.css → «П01. ГОЛОВНИЙ ЕКРАН ПІДСТОРІНКИ»
+         ===================================================== -->
+    <section class="page-hero">
+      <img class="page-hero__bg photo" src="../images/rest/restaurant.jpg" alt="A festive table at the GUK restaurant">
+      <div class="container page-hero__inner">
+        <span class="label">GUK Restaurant</span>
+        <h1>Home cooking <em>with a view</em> of the mountains</h1>
+        <p class="page-hero__lead">The restaurant is on the hotel’s ground floor: a fireplace hall in winter, a poolside terrace in summer.</p>
+        <div class="page-hero__actions">
+          <a class="btn btn--light" href="tel:+380988270243">Book a table</a>
+          <a class="page-hero__link" href="#menu">Menu &amp; opening hours</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         Р02. ПРО РЕСТОРАН — текст + фото
+         Стилі: css/pages.css → «П02. ТЕКСТ І ФОТО»
+         ===================================================== -->
+    <section class="section">
+      <div class="container split">
+        <div class="split__text">
+          <span class="label reveal">01 · The restaurant</span>
+          <h2 class="reveal">Carpathian food, <em>just like home</em></h2>
+          <p class="reveal">We cook Carpathian and home-style food. Mornings start with a buffet breakfast; lunch and dinner are à la carte. In winter we gather by the fire, in summer on the terrace overlooking the mountains.</p>
+        </div>
+        <figure class="split__media reveal reveal--image">
+          <img class="photo" src="../images/restaurant/decor.jpg" alt="A dried-flower chandelier in the restaurant" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         Р03. ЩО ХВАЛЯТЬ ГОСТІ — страви, які згадують у відгуках
+         Стилі: css/pages.css → «П03. КАРТКИ»
+         Страви взято з відгуків гостей на Google і Booking.com.
+         ===================================================== -->
+    <section class="section section--alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="label reveal">02 · Our food</span>
+            <h2 class="reveal">What guests <em>rave</em> about</h2>
+          </div>
+        </div>
+        <ul class="dishes dishes--two">
+          <li class="reveal"><h3>Borscht</h3><p>“The best borscht in all of Bukovel!” — Aleksa W., Google</p></li>
+          <li class="reveal"><h3>Banosh</h3><p>“The banosh is so tender — simply incredible!” — Svitlana, Booking.com</p></li>
+          <li class="reveal"><h3>Uzvar</h3><p>“Be sure to try the uzvar — it takes you back to childhood.” — Ruslan P., Google</p></li>
+          <li class="reveal"><h3>Pancakes with cherries and poppy seeds</h3><p>From the breakfast buffet — “pure love.” — Margarita, Google</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         Р04. ГАЛЕРЕЯ СТРАВ
+         Стилі: css/pages.css → «П04. ГАЛЕРЕЯ»
+         Фото: images/restaurant/
+         ===================================================== -->
+    <section class="section">
+      <div class="container">
+        <div class="gallery">
+          <figure class="gallery__item gallery__item--tall reveal reveal--image"><img class="photo" src="../images/restaurant/fish.jpg" alt="Baked trout with lemon by the pool" loading="lazy"></figure>
+          <figure class="gallery__item reveal reveal--image"><img class="photo" src="../images/restaurant/dish-terrace.jpg" alt="Chicken with new potatoes on the terrace" loading="lazy"></figure>
+          <figure class="gallery__item reveal reveal--image"><img class="photo" src="../images/restaurant/cocktail.jpg" alt="A cocktail with a cherry" loading="lazy"></figure>
+          <figure class="gallery__item reveal reveal--image"><img class="photo" src="../images/restaurant/fries.jpg" alt="Fries with ketchup" loading="lazy"></figure>
+          <figure class="gallery__item gallery__item--tall reveal reveal--image"><img class="photo" src="../images/restaurant/menu.jpg" alt="The GUK restaurant menu" loading="lazy"></figure>
+          <figure class="gallery__item gallery__item--wide reveal reveal--image"><img class="photo" src="../images/day/breakfast.jpeg" alt="The breakfast buffet" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         Р05. МЕНЮ, СНІДАНКИ, ГОДИНИ РОБОТИ
+         Стилі: css/pages.css → «П05. ІНФОРМАЦІЯ»
+         TODO: коли власник надішле меню й графік — замінити «уточнюйте».
+         Меню можна покласти як PDF: images/restaurant/menu.pdf і дати посилання.
+         ===================================================== -->
+    <section class="section section--alt" id="menu">
+      <div class="container split split--top">
+        <div class="split__text">
+          <span class="label reveal">03 · Menu</span>
+          <h2 class="reveal">Breakfast, lunch <em>and dinner</em></h2>
+          <p class="reveal">The full menu with prices is coming to the site soon. Meanwhile, call us for today’s dishes and to book a table.</p>
+          <a class="link-arrow reveal" href="tel:+380988270243">+38 098 827 02 43</a>
+        </div>
+        <dl class="info-list reveal">
+          <div><dt>Breakfast</dt><dd>Buffet. Included for hotel guests in winter.</dd></div>
+          <div><dt>Opening hours</dt><dd>Call us for details</dd></div>
+          <div><dt>Where</dt><dd>Hotel ground floor, fireplace hall and terrace</dd></div>
+          <div><dt>Parties &amp; banquets</dt><dd>Birthdays, corporate events and festive dinners. Special terms for groups of 20+.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         Р06. ВІДГУКИ ПРО РЕСТОРАН
+         Стилі: css/pages.css → «П06. ЦИТАТИ»
+         Оцінка Google (ресторан «Guk» на Google Maps), грудень 2026.
+         ===================================================== -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="label reveal">04 · Reviews</span>
+            <h2 class="reveal">Guests <em>on our food</em></h2>
+          </div>
+          <p class="quotes__score reveal"><strong>4,8<small>/5</small></strong><span>restaurant rating on Google</span></p>
+        </div>
+        <div class="quotes">
+          <blockquote class="quote reveal">
+            <p>A restaurant with a panoramic mountain view — so cosy. Warm, caring staff; I felt right at home.</p>
+            <footer>Aleksa W. · Google</footer>
+          </blockquote>
+          <blockquote class="quote reveal">
+            <p>A very atmospheric restaurant with an interesting story and incredibly tasty home cooking.</p>
+            <footer>Daria M. · Google</footer>
+          </blockquote>
+          <blockquote class="quote reveal">
+            <p>Good food, spotless, a beautiful view.</p>
+            <footer>Alisa · Booking.com</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         Р07. ЗАКЛИК — забронювати столик
+         Стилі: css/pages.css → «П07. ЗАКЛИК»
+         ===================================================== -->
+    <section class="cta-band">
+      <div class="container cta-band__inner">
+        <h2 class="reveal">Book <em>a table</em></h2>
+        <div class="cta-band__actions reveal">
+          <a class="btn btn--light" href="tel:+380988270243">Call us</a>
+          <a class="link-arrow" href="events.html">Events at the restaurant</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       13. ФУТЕР — фото, великий заклик і величезне слово «ГУК»
+       Стилі: css/footer.css
+       ===================================================== -->
+  <footer class="footer">
+    <img class="footer__bg photo" src="../images/footermain2.jpeg" alt="" loading="lazy">
+
+    <div class="container">
+
+      <!-- Заклик -->
+      <div class="footer__cta">
+        <p class="label">Polianytsia · Carpathians</p>
+        <h2>Come for <em>the quiet.</em></h2>
+        <a class="btn btn--light" href="https://book-guk.otelms.com" target="_blank" rel="noopener">Book now</a>
+      </div>
+
+      <div class="footer__grid">
+        <div>
+          <p class="footer__title">Address</p>
+          <p class="footer__text">265 Staishche tract, Polianytsia</p>
+        </div>
+        <div>
+          <p class="footer__title">Contact</p>
+          <ul class="footer__list">
+            <li><a href="tel:+380988270243">+38 098 827 02 43</a></li>
+            <li><a href="mailto:cottageguk@gmail.com">cottageguk@gmail.com</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__title">Explore</p>
+          <ul class="footer__list">
+            <li><a href="index.html#rooms">Rooms</a></li>
+            <li><a href="restaurant.html">Restaurant</a></li>
+            <li><a href="spa.html">SPA &amp; leisure</a></li>
+            <li><a href="events.html">Events</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer__title">Follow</p>
+          <ul class="footer__list">
+            <li><a href="https://www.instagram.com/hotel.guk/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.tiktok.com/@hotelguk" target="_blank" rel="noopener">TikTok</a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=61578776565985" target="_blank" rel="noopener">Facebook</a></li>
+             <li><a href="https://t.me/gukpeople" target="_blank" rel="noopener">Telegram</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© <span id="year">2026</span> Hotel GUK</p>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+
+    <!-- Величезне слово на всю ширину -->
+    <p class="footer__wordmark" aria-hidden="true">GUK</p>
+  </footer>
+
+</body>
+</html>
