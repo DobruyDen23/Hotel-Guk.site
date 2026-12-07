@@ -392,6 +392,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const outDate = bookForm.querySelector('input[name="checkout"]');
     const imgBase = document.documentElement.lang === "en" ? "../images/rooms/" : "./images/rooms/";
     let lastFocus = null;
+    let openedByKeyboard = false; // відкрили клавішею Enter — тоді після закриття лишаємо рамку фокусу
 
     // Дати: не раніше сьогодні, виїзд — після заїзду
     const iso = (d) => d.toISOString().split("T")[0];
@@ -467,7 +468,10 @@ document.addEventListener("DOMContentLoaded", () => {
     modal.addEventListener("close", () => {
       document.documentElement.classList.remove("has-modal");
       if (location.hash.startsWith("#room-")) history.replaceState(null, "", location.pathname + location.search);
-      lastFocus?.focus?.();
+      // Відкривали мишею чи пальцем — прибираємо фокус з картки, щоб не було рамки.
+      // Відкривали з клавіатури — повертаємо фокус на картку (рамка потрібна для навігації Tab).
+      if (openedByKeyboard) lastFocus?.focus?.();
+      else lastFocus?.blur?.();
     });
     modal.querySelector("[data-room-close]").addEventListener("click", closeRoom);
     // Клік по затемненню навколо вікна — закрити
@@ -483,11 +487,13 @@ document.addEventListener("DOMContentLoaded", () => {
     roomCards.forEach((card) => {
       card.addEventListener("click", () => {
         if (card.closest("[data-rooms-track]")?.dataset.dragged === "1") return; // це було перетягування
+        openedByKeyboard = false;
         openRoom(card);
       });
       card.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
+          openedByKeyboard = true;
           openRoom(card);
         }
       });
@@ -507,7 +513,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const fromHash = () => {
       const m = location.hash.match(/^#room-([a-z-]+)$/);
       const card = m && document.querySelector(`.room[data-room="${m[1]}"]`);
-      if (card && !modal.open) openRoom(card, false);
+      if (card && !modal.open) {
+        openedByKeyboard = false;
+        openRoom(card, false);
+      }
     };
     fromHash();
     window.addEventListener("hashchange", fromHash);
