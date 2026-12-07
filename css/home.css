@@ -436,6 +436,248 @@
   white-space: nowrap;
 }
 
+/* «Детальніше» під ціною — підказка, що картка відкривається */
+.room {
+  cursor: pointer;
+}
+.room__more {
+  grid-column: 1 / -1;
+  margin-top: 10px;
+  justify-self: start;
+  font-size: var(--fs-small);
+  border-bottom: 1px solid currentColor;
+  transition: opacity 0.3s var(--ease);
+}
+.room:hover .room__more,
+.room:focus-visible .room__more {
+  opacity: 0.6;
+}
+.room:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 6px;
+  border-radius: var(--radius-photo);
+}
+
+/* ---------- Вікно номера (dialog) ---------- */
+.room-modal {
+  width: min(1180px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-photo);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  overflow: hidden;
+}
+.room-modal::backdrop {
+  background: var(--overlay);
+  backdrop-filter: blur(4px);
+}
+.room-modal[open] {
+  animation: roomModalIn 0.5s var(--ease);
+}
+@keyframes roomModalIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+.room-modal__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  max-height: calc(100dvh - 32px);
+}
+
+.room-modal__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  background: var(--color-bg);
+}
+
+/* Галерея: фото гортаються вбік з «магнітом», як стрічки на сайті */
+.room-modal__gallery {
+  position: relative;
+  min-height: 0;
+  background: var(--color-dark);
+}
+.room-modal__slides {
+  display: flex;
+  height: 100%;
+  min-height: 420px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.room-modal__slides::-webkit-scrollbar {
+  display: none;
+}
+/* На комп'ютері фото показуємо повністю (contain) на темному фоні:
+   фото номерів горизонтальні й невеликі, обрізати й розтягувати їх не можна */
+.room-modal__slides img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  scroll-snap-align: start;
+}
+.room-modal__gallery-nav {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.room-modal__gallery-nav .round-btn {
+  border-color: var(--color-cream);
+  background: var(--color-cream);
+  color: var(--color-graphite);
+}
+.room-modal__count {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-cream);
+  color: var(--color-graphite);
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Інформація праворуч, прокручується окремо */
+.room-modal__info {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: clamp(28px, 3.5vw, 48px);
+  overflow-y: auto;
+}
+.room-modal__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+.room-modal__desc {
+  margin: -6px 0 0;
+  color: var(--color-muted);
+}
+
+.room__specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.room__specs li {
+  padding: 6px 14px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-small);
+}
+
+.room__amenities {
+  columns: 2;
+  column-gap: 24px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-small);
+}
+.room__amenities li {
+  break-inside: avoid;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.room-modal__price {
+  margin: 4px 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+}
+
+/* Дати + кнопка бронювання */
+.room-modal__book {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.room-modal__field {
+  display: grid;
+  gap: 4px;
+  padding: 8px 14px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-photo);
+  font-size: var(--fs-small);
+  color: var(--color-muted);
+}
+.room-modal__field input {
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  font: inherit;
+}
+.room-modal__submit {
+  grid-column: 1 / -1;
+  justify-content: center;
+}
+.room-modal__hint {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--color-muted);
+}
+
+/* Поки вікно відкрите — сторінка під ним не прокручується */
+html.has-modal {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room-modal[open] {
+    animation: none;
+  }
+}
+
+/* Планшет і телефон: фото зверху, інформація під ним, усе прокручується разом */
+@media (max-width: 860px) {
+  .room-modal {
+    width: 100vw;
+    max-height: 100dvh;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  .room-modal__inner {
+    display: block;
+    height: 100%;
+    max-height: none;
+    overflow-y: auto;
+  }
+  .room-modal__slides {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+    height: auto;
+  }
+  .room-modal__slides img {
+    object-fit: cover; /* на телефоні рамка майже як фото — заповнюємо повністю */
+  }
+  .room-modal__info {
+    overflow: visible;
+  }
+}
+
+@media (max-width: 420px) {
+  .room__amenities {
+    columns: 1;
+  }
+}
+
 @media (max-width: 640px) {
   .room {
     flex-basis: 80%;

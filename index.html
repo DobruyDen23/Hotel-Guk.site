@@ -276,6 +276,7 @@
          04. НОМЕРИ — горизонтальна стрічка карток
          Стилі: css/home.css → «04. НОМЕРИ»
          Логіка (стрілки, перетягування мишею): js/main.js → пункт 7
+         Клік на картку відкриває вікно номера з фото й бронюванням: пункт 11
          Щоб додати номер — скопіюйте <article class="room">.
          Фото кожного номера — в окремій папці images/rooms/назва-номера/:
          1.jpg — головне фото, 2.jpg — з'являється при наведенні.
@@ -299,7 +300,7 @@
       <div class="rooms__track" data-rooms-track tabindex="0" aria-label="Номери — гортайте вбік">
 
         <!-- Номер: Double New · фото: images/rooms/double-new/ -->
-        <article class="room">
+        <article class="room" data-room="double-new" data-photos="2" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Детальніше про номер Double New">
           <div class="room__media">
             <img class="photo" src="./images/rooms/double-new/1.jpg" alt="Двомісний номер з двоспальним ліжком" loading="lazy">
             <img class="photo room__photo-alt" src="./images/rooms/double-new/2.jpg" alt="" loading="lazy">
@@ -309,11 +310,32 @@
             <p class="room__desc">Двомісний номер у готелі</p>
             <p class="room__meta">20 м² · 2 гостей · двоспальне ліжко</p>
             <p class="room__price">від 3 000 ₴ / ніч</p>
+            <span class="room__more">Детальніше</span>
+          </div>
+          <!-- Деталі для вікна номера (на картці не видно, показуються у вікні) -->
+          <div class="room__details" hidden>
+            <ul class="room__specs"><li>1 кімната</li><li>20 м²</li><li>2 гості</li></ul>
+            <ul class="room__amenities">
+                <li>Двоспальне ліжко</li>
+                <li>Душ</li>
+                <li>Санвузол</li>
+                <li>Умивальник</li>
+                <li>Фен</li>
+                <li>Телевізор</li>
+                <li>Супутникове ТБ</li>
+                <li>Wi-Fi</li>
+                <li>Посуд</li>
+                <li>Електрочайник</li>
+                <li>Вішак для одягу</li>
+                <li>Щоденне прибирання</li>
+                <li>Заміна білизни й рушників кожні 3 дні</li>
+            </ul>
+            <p class="room__hint">На сторінці бронювання оберіть «Double New» або «Double New з видом на гори» у списку вільних номерів.</p>
           </div>
         </article>
 
         <!-- Номер: Twin New · фото: images/rooms/twin-new/ -->
-        <article class="room">
+        <article class="room" data-room="twin-new" data-photos="2" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Детальніше про номер Twin New">
           <div class="room__media">
             <img class="photo" src="./images/rooms/twin-new/1.jpg" alt="Номер із двома окремими ліжками" loading="lazy">
             <img class="photo room__photo-alt" src="./images/rooms/twin-new/2.jpg" alt="" loading="lazy">
@@ -323,11 +345,32 @@
             <p class="room__desc">Двомісний з окремими ліжками</p>
             <p class="room__meta">20 м² · 2 гостей · 2 окремі ліжка</p>
             <p class="room__price">від 3 200 ₴ / ніч</p>
+            <span class="room__more">Детальніше</span>
+          </div>
+          <!-- Деталі для вікна номера (на картці не видно, показуються у вікні) -->
+          <div class="room__details" hidden>
+            <ul class="room__specs"><li>1 кімната</li><li>20 м²</li><li>2 гості</li></ul>
+            <ul class="room__amenities">
+                <li>2 півтораспальні ліжка</li>
+                <li>Душ</li>
+                <li>Санвузол</li>
+                <li>Умивальник</li>
+                <li>Фен</li>
+                <li>Телевізор</li>
+                <li>Супутникове ТБ</li>
+                <li>Wi-Fi</li>
+                <li>Посуд</li>
+                <li>Електрочайник</li>
+                <li>Вішак для одягу</li>
+                <li>Щоденне прибирання</li>
+                <li>Заміна білизни й рушників кожні 3 дні</li>
+            </ul>
+            <p class="room__hint">На сторінці бронювання оберіть «Double Twin New з видом на гори» у списку вільних номерів.</p>
           </div>
         </article>
 
         <!-- Номер: Double · фото: images/rooms/double/ -->
-        <article class="room">
+        <article class="room" data-room="double" data-photos="2" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Детальніше про номер Double">
           <div class="room__media">
             <img class="photo" src="./images/rooms/double/1.jpg" alt="Двомісний номер з виходом на вулицю" loading="lazy">
             <img class="photo room__photo-alt" src="./images/rooms/double/2.jpg" alt="" loading="lazy">
@@ -337,11 +380,33 @@
             <p class="room__desc">Двомісний з окремим входом з вулиці</p>
             <p class="room__meta">20 м² · 2 гостей · двоспальне або 2 окремі ліжка</p>
             <p class="room__price">від 3 100 ₴ / ніч</p>
+            <span class="room__more">Детальніше</span>
+          </div>
+          <!-- Деталі для вікна номера (на картці не видно, показуються у вікні) -->
+          <div class="room__details" hidden>
+            <ul class="room__specs"><li>1 кімната</li><li>20 м²</li><li>2 гості</li></ul>
+            <ul class="room__amenities">
+                <li>Двоспальне або 2 односпальні ліжка</li>
+                <li>Окремий вхід з вулиці</li>
+                <li>Душ</li>
+                <li>Санвузол</li>
+                <li>Умивальник</li>
+                <li>Фен</li>
+                <li>Телевізор</li>
+                <li>Супутникове ТБ</li>
+                <li>Wi-Fi</li>
+                <li>Посуд</li>
+                <li>Електрочайник</li>
+                <li>Вішак для одягу</li>
+                <li>Щоденне прибирання</li>
+                <li>Заміна білизни й рушників кожні 3 дні</li>
+            </ul>
+            <p class="room__hint">Цей номер краще бронювати телефоном: +38 098 827 02 43.</p>
           </div>
         </article>
 
         <!-- Номер: Double Cottage · фото: images/rooms/double-cottage/ -->
-        <article class="room">
+        <article class="room" data-room="double-cottage" data-photos="2" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Детальніше про номер Double Cottage">
           <div class="room__media">
             <img class="photo" src="./images/rooms/double-cottage/1.jpg" alt="Дерев'яний двомісний номер у котеджі" loading="lazy">
             <img class="photo room__photo-alt" src="./images/rooms/double-cottage/2.jpg" alt="" loading="lazy">
@@ -351,11 +416,32 @@
             <p class="room__desc">Двомісний номер у котеджі</p>
             <p class="room__meta">20 м² · 2 гостей · дерев'яний інтер'єр</p>
             <p class="room__price">від 3 100 ₴ / ніч</p>
+            <span class="room__more">Детальніше</span>
+          </div>
+          <!-- Деталі для вікна номера (на картці не видно, показуються у вікні) -->
+          <div class="room__details" hidden>
+            <ul class="room__specs"><li>1 кімната</li><li>20 м²</li><li>2 гості</li></ul>
+            <ul class="room__amenities">
+                <li>2 односпальні або двоспальне ліжко</li>
+                <li>Душ</li>
+                <li>Санвузол</li>
+                <li>Умивальник</li>
+                <li>Фен</li>
+                <li>Телевізор</li>
+                <li>Супутникове ТБ</li>
+                <li>Wi-Fi</li>
+                <li>Посуд</li>
+                <li>Електрочайник</li>
+                <li>Вішак для одягу</li>
+                <li>Щоденне прибирання</li>
+                <li>Заміна білизни й рушників кожні 3 дні</li>
+            </ul>
+            <p class="room__hint">На сторінці бронювання оберіть «Double Cottage» або «Double Cottage з видом на гори» у списку вільних номерів.</p>
           </div>
         </article>
 
         <!-- Номер: Triple New · фото: images/rooms/triple-new/ -->
-        <article class="room">
+        <article class="room" data-room="triple-new" data-photos="2" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Детальніше про номер Triple New">
           <div class="room__media">
             <img class="photo" src="./images/rooms/triple-new/1.jpg" alt="Тримісний номер з балконом" loading="lazy">
             <img class="photo room__photo-alt" src="./images/rooms/triple-new/2.jpg" alt="" loading="lazy">
@@ -365,11 +451,33 @@
             <p class="room__desc">Тримісний номер з балконом</p>
             <p class="room__meta">25 м² · 3 гостей · балкон</p>
             <p class="room__price">від 4 100 ₴ / ніч</p>
+            <span class="room__more">Детальніше</span>
+          </div>
+          <!-- Деталі для вікна номера (на картці не видно, показуються у вікні) -->
+          <div class="room__details" hidden>
+            <ul class="room__specs"><li>1 кімната</li><li>25 м²</li><li>3 гості</li></ul>
+            <ul class="room__amenities">
+                <li>Двоспальне й односпальне ліжко</li>
+                <li>Балкон</li>
+                <li>Душ</li>
+                <li>Санвузол</li>
+                <li>Умивальник</li>
+                <li>Фен</li>
+                <li>Телевізор</li>
+                <li>Супутникове ТБ</li>
+                <li>Wi-Fi</li>
+                <li>Посуд</li>
+                <li>Електрочайник</li>
+                <li>Вішак для одягу</li>
+                <li>Щоденне прибирання</li>
+                <li>Заміна білизни й рушників кожні 3 дні</li>
+            </ul>
+            <p class="room__hint">На сторінці бронювання оберіть «Triple New» у списку вільних номерів.</p>
           </div>
         </article>
 
         <!-- Номер: Family Room · фото: images/rooms/family/ -->
-        <article class="room">
+        <article class="room" data-room="family" data-photos="2" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Детальніше про номер Family Room">
           <div class="room__media">
             <img class="photo" src="./images/rooms/family/1.jpg" alt="Сімейний номер із двох кімнат" loading="lazy">
             <img class="photo room__photo-alt" src="./images/rooms/family/2.jpg" alt="" loading="lazy">
@@ -379,11 +487,33 @@
             <p class="room__desc">Дві кімнати й балкон — для сім'ї</p>
             <p class="room__meta">43 м² · 4 гостей · 2 кімнати</p>
             <p class="room__price">від 4 500 ₴ / ніч</p>
+            <span class="room__more">Детальніше</span>
+          </div>
+          <!-- Деталі для вікна номера (на картці не видно, показуються у вікні) -->
+          <div class="room__details" hidden>
+            <ul class="room__specs"><li>2 кімнати</li><li>43 м²</li><li>4 гості</li></ul>
+            <ul class="room__amenities">
+                <li>Двоспальне, 2 півтораспальні й односпальне ліжко</li>
+                <li>Балкон</li>
+                <li>Душ</li>
+                <li>Санвузол</li>
+                <li>Умивальник</li>
+                <li>Фен</li>
+                <li>Телевізор</li>
+                <li>Супутникове ТБ</li>
+                <li>Wi-Fi</li>
+                <li>Шафа</li>
+                <li>Посуд</li>
+                <li>Електрочайник</li>
+                <li>Щоденне прибирання</li>
+                <li>Заміна білизни й рушників кожні 3 дні</li>
+            </ul>
+            <p class="room__hint">На сторінці бронювання оберіть «Family Rooms» у списку вільних номерів.</p>
           </div>
         </article>
 
         <!-- Номер: Duplex · фото: images/rooms/duplex/ -->
-        <article class="room">
+        <article class="room" data-room="duplex" data-photos="2" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Детальніше про номер Duplex">
           <div class="room__media">
             <img class="photo" src="./images/rooms/duplex/1.jpg" alt="Дворівневий номер зі сходами" loading="lazy">
             <img class="photo room__photo-alt" src="./images/rooms/duplex/2.jpg" alt="" loading="lazy">
@@ -393,11 +523,33 @@
             <p class="room__desc">Дворівневий номер</p>
             <p class="room__meta">45–50 м² · 4 гостей · 2 поверхи</p>
             <p class="room__price">від 4 500 ₴ / ніч</p>
+            <span class="room__more">Детальніше</span>
+          </div>
+          <!-- Деталі для вікна номера (на картці не видно, показуються у вікні) -->
+          <div class="room__details" hidden>
+            <ul class="room__specs"><li>2 спальні на двох рівнях</li><li>45–50 м²</li><li>4 гості</li></ul>
+            <ul class="room__amenities">
+                <li>Двоспальне ліжко</li>
+                <li>2 односпальні ліжка</li>
+                <li>Душ</li>
+                <li>Санвузол</li>
+                <li>Умивальник</li>
+                <li>Фен</li>
+                <li>Телевізор</li>
+                <li>Супутникове ТБ</li>
+                <li>Wi-Fi</li>
+                <li>Шафа</li>
+                <li>Посуд</li>
+                <li>Електрочайник</li>
+                <li>Щоденне прибирання</li>
+                <li>Заміна білизни й рушників кожні 3 дні</li>
+            </ul>
+            <p class="room__hint">На сторінці бронювання оберіть «Duplex» у списку вільних номерів.</p>
           </div>
         </article>
 
         <!-- Номер: Quadruple · фото: images/rooms/quadruple/ -->
-        <article class="room">
+        <article class="room" data-room="quadruple" data-photos="2" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Детальніше про номер Quadruple">
           <div class="room__media">
             <img class="photo" src="./images/rooms/quadruple/1.jpg" alt="Чотиримісний номер із двома двоспальними ліжками" loading="lazy">
             <img class="photo room__photo-alt" src="./images/rooms/quadruple/2.jpg" alt="" loading="lazy">
@@ -407,11 +559,30 @@
             <p class="room__desc">Однокімнатний чотиримісний</p>
             <p class="room__meta">20 м² · 4 гостей · 2 двоспальні ліжка</p>
             <p class="room__price">від 4 200 ₴ / ніч</p>
+            <span class="room__more">Детальніше</span>
+          </div>
+          <!-- Деталі для вікна номера (на картці не видно, показуються у вікні) -->
+          <div class="room__details" hidden>
+            <ul class="room__specs"><li>1 кімната</li><li>20 м²</li><li>4 гості</li></ul>
+            <ul class="room__amenities">
+                <li>2 двоспальні ліжка</li>
+                <li>Душ</li>
+                <li>Санвузол</li>
+                <li>Умивальник</li>
+                <li>Фен</li>
+                <li>Телевізор</li>
+                <li>Супутникове ТБ</li>
+                <li>Wi-Fi</li>
+                <li>Вішак для одягу</li>
+                <li>Щоденне прибирання</li>
+                <li>Заміна білизни й рушників кожні 3 дні</li>
+            </ul>
+            <p class="room__hint">На сторінці бронювання оберіть «Quadruple room» у списку вільних номерів.</p>
           </div>
         </article>
 
         <!-- Номер: Люкс із каміном · фото: images/rooms/suite-fireplace/ -->
-        <article class="room">
+        <article class="room" data-room="suite-fireplace" data-photos="2" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Детальніше про номер Люкс із каміном">
           <div class="room__media">
             <img class="photo" src="./images/rooms/suite-fireplace/1.jpg" alt="Камін у люксі" loading="lazy">
             <img class="photo room__photo-alt" src="./images/rooms/suite-fireplace/2.jpg" alt="" loading="lazy">
@@ -421,11 +592,36 @@
             <p class="room__desc">Дві спальні й хол із каміном у котеджі</p>
             <p class="room__meta">55 м² · 4 гостей · 3 кімнати</p>
             <p class="room__price">від 6 000 ₴ / ніч</p>
+            <span class="room__more">Детальніше</span>
+          </div>
+          <!-- Деталі для вікна номера (на картці не видно, показуються у вікні) -->
+          <div class="room__details" hidden>
+            <ul class="room__specs"><li>2 спальні й хол</li><li>55 м²</li><li>4 гості</li></ul>
+            <ul class="room__amenities">
+                <li>Двоспальне ліжко</li>
+                <li>Розкладний диван</li>
+                <li>Камін</li>
+                <li>Балкон у кожній кімнаті</li>
+                <li>Стіл</li>
+                <li>Телевізор у кожній спальні</li>
+                <li>Душ</li>
+                <li>Санвузол</li>
+                <li>Умивальник</li>
+                <li>Фен</li>
+                <li>Супутникове ТБ</li>
+                <li>Wi-Fi</li>
+                <li>Шафа</li>
+                <li>Посуд</li>
+                <li>Електрочайник</li>
+                <li>Щоденне прибирання</li>
+                <li>Заміна білизни й рушників кожні 3 дні</li>
+            </ul>
+            <p class="room__hint">Цей номер краще бронювати телефоном: +38 098 827 02 43.</p>
           </div>
         </article>
 
         <!-- Номер: Мансардний · фото: images/rooms/attic/ -->
-        <article class="room">
+        <article class="room" data-room="attic" data-photos="2" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Детальніше про номер Мансардний">
           <div class="room__media">
             <img class="photo" src="./images/rooms/attic/1.jpg" alt="Мансардний номер з дерев'яними стінами" loading="lazy">
             <img class="photo room__photo-alt" src="./images/rooms/attic/2.jpg" alt="" loading="lazy">
@@ -435,11 +631,30 @@
             <p class="room__desc">Затишний номер під дахом котеджу</p>
             <p class="room__meta">20 м² · 4 гостей · 2 двоспальні ліжка</p>
             <p class="room__price">від 4 000 ₴ / ніч</p>
+            <span class="room__more">Детальніше</span>
+          </div>
+          <!-- Деталі для вікна номера (на картці не видно, показуються у вікні) -->
+          <div class="room__details" hidden>
+            <ul class="room__specs"><li>1 кімната</li><li>20 м²</li><li>4 гості</li></ul>
+            <ul class="room__amenities">
+                <li>2 двоспальні ліжка</li>
+                <li>Душ</li>
+                <li>Санвузол</li>
+                <li>Умивальник</li>
+                <li>Фен</li>
+                <li>Телевізор</li>
+                <li>Супутникове ТБ</li>
+                <li>Wi-Fi</li>
+                <li>Шафа</li>
+                <li>Щоденне прибирання</li>
+                <li>Заміна білизни й рушників кожні 3 дні</li>
+            </ul>
+            <p class="room__hint">Цей номер краще бронювати телефоном: +38 098 827 02 43.</p>
           </div>
         </article>
 
         <!-- Номер: Котедж повністю · фото: images/rooms/cottage/ -->
-        <article class="room">
+        <article class="room" data-room="cottage" data-photos="2" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Детальніше про номер Котедж повністю">
           <div class="room__media">
             <img class="photo" src="./images/rooms/cottage/1.jpg" alt="Кімната в котеджі" loading="lazy">
             <img class="photo room__photo-alt" src="./images/rooms/cottage/2.jpg" alt="" loading="lazy">
@@ -449,10 +664,78 @@
             <p class="room__desc">Цілий котедж із кухнею та каміном</p>
             <p class="room__meta">180 м² · до 20 гостей · 8 кімнат</p>
             <p class="room__price">від 25 000 ₴ / ніч</p>
+            <span class="room__more">Детальніше</span>
+          </div>
+          <!-- Деталі для вікна номера (на картці не видно, показуються у вікні) -->
+          <div class="room__details" hidden>
+            <ul class="room__specs"><li>8 кімнат</li><li>180 м²</li><li>до 20 гостей</li></ul>
+            <ul class="room__amenities">
+                <li>Двоспальні ліжка</li>
+                <li>Розкладний диван</li>
+                <li>Спільна кухня</li>
+                <li>Холодильник</li>
+                <li>Камін</li>
+                <li>Лежанка на печі</li>
+                <li>Балкон</li>
+                <li>Стіл зі стільцями</li>
+                <li>Шафа</li>
+                <li>Комод</li>
+                <li>Душ</li>
+                <li>Санвузол</li>
+                <li>Умивальник</li>
+                <li>Фен</li>
+                <li>Телевізор</li>
+                <li>Супутникове ТБ</li>
+                <li>Wi-Fi</li>
+                <li>Посуд</li>
+                <li>Електрочайник</li>
+                <li>Щоденне прибирання</li>
+                <li>Заміна білизни й рушників кожні 3 дні</li>
+            </ul>
+            <p class="room__hint">Цей номер краще бронювати телефоном: +38 098 827 02 43.</p>
           </div>
         </article>
 
       </div>
+
+      <!-- Вікно номера: відкривається кліком на картку (js/main.js → пункт 11).
+           Фото беруться з images/rooms/<номер>/1.jpg … N.jpg, де N — data-photos у картці.
+           Щоб додати фото: покладіть 3.jpg, 4.jpg… у папку номера і змініть data-photos. -->
+      <dialog class="room-modal" data-room-modal aria-labelledby="room-modal-title">
+        <div class="room-modal__inner">
+          <button class="round-btn room-modal__close" type="button" data-room-close aria-label="Закрити">✕</button>
+
+          <div class="room-modal__gallery">
+            <div class="room-modal__slides" data-room-slides></div>
+            <div class="room-modal__gallery-nav">
+              <button class="round-btn" type="button" data-room-photo-prev aria-label="Попереднє фото">←</button>
+              <span class="room-modal__count" data-room-count></span>
+              <button class="round-btn" type="button" data-room-photo-next aria-label="Наступне фото">→</button>
+            </div>
+          </div>
+
+          <div class="room-modal__info">
+            <span class="label">02 · Номери</span>
+            <h3 class="room-modal__title" id="room-modal-title" data-room-title></h3>
+            <p class="room-modal__desc" data-room-desc></p>
+            <div data-room-details></div>
+            <p class="room-modal__price" data-room-price></p>
+
+            <form class="room-modal__book" data-room-book>
+              <label class="room-modal__field">
+                <span>Заїзд</span>
+                <input type="date" name="checkin">
+              </label>
+              <label class="room-modal__field">
+                <span>Виїзд</span>
+                <input type="date" name="checkout">
+              </label>
+              <button class="btn btn--dark room-modal__submit" type="submit">Забронювати</button>
+            </form>
+            <p class="room-modal__hint" data-room-hint></p>
+          </div>
+        </div>
+      </dialog>
     </section>
 
 
