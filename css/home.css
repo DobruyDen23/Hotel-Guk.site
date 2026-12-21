@@ -483,11 +483,14 @@
   to   { opacity: 1; transform: none; }
 }
 
+/* Висота вікна фіксована: галерея не може вирости нижче краю екрана
+   (інакше високі фото «виштовхують» стрілки й лічильник за межі вікна) */
 .room-modal__inner {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  max-height: calc(100dvh - 32px);
+  grid-template-rows: minmax(0, 1fr);
+  height: min(860px, calc(100dvh - 32px));
 }
 
 .room-modal__close {
@@ -502,12 +505,14 @@
 .room-modal__gallery {
   position: relative;
   min-height: 0;
+  height: 100%;
+  overflow: hidden;
   background: var(--color-dark);
 }
 .room-modal__slides {
   display: flex;
   height: 100%;
-  min-height: 420px;
+  min-height: 0;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
@@ -515,14 +520,19 @@
 .room-modal__slides::-webkit-scrollbar {
   display: none;
 }
-/* На комп'ютері фото показуємо повністю (contain) на темному фоні:
-   фото номерів горизонтальні й невеликі, обрізати й розтягувати їх не можна */
+/* Кожне фото заповнює весь блок галереї (cover) — однаково для вертикальних
+   і горизонтальних фото. min-height: 0 — щоб фото не розтягувало галерею */
 .room-modal__slides img {
   flex: 0 0 100%;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  min-height: 0;
+  object-fit: cover;
   scroll-snap-align: start;
+}
+/* Маленькі старі фото — повністю на темному фоні, без розтягування (клас ставить JS) */
+.room-modal__slides img.is-small {
+  object-fit: contain;
 }
 .room-modal__gallery-nav {
   position: absolute;
@@ -651,8 +661,10 @@ html.has-modal {
   .room-modal__inner {
     display: block;
     height: 100%;
-    max-height: none;
     overflow-y: auto;
+  }
+  .room-modal__gallery {
+    height: auto;
   }
   .room-modal__slides {
     min-height: 0;

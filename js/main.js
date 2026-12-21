@@ -440,6 +440,11 @@ document.addEventListener("DOMContentLoaded", () => {
         img.src = `${imgBase}${slug}/${n}.jpg`;
         img.alt = n === 1 ? alt : "";
         img.loading = n === 1 ? "eager" : "lazy";
+        // Старі маленькі фото (≈770 px) не розтягуємо на весь блок — показуємо повністю,
+        // щоб не були розмиті. Нові великі фото заповнюють блок (CSS: object-fit: cover).
+        img.addEventListener("load", () => {
+          if (Math.max(img.naturalWidth, img.naturalHeight) < 1200) img.classList.add("is-small");
+        });
         slidesBox.appendChild(img);
       }
       slidesBox.scrollLeft = 0;
