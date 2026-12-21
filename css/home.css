@@ -628,11 +628,6 @@
   grid-column: 1 / -1;
   justify-content: center;
 }
-.room-modal__hint {
-  margin: 0;
-  font-size: var(--fs-small);
-  color: var(--color-muted);
-}
 
 /* Поки вікно відкрите — сторінка під ним не прокручується */
 html.has-modal {
