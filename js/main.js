@@ -379,7 +379,8 @@ document.addEventListener("DOMContentLoaded", () => {
        data-photos — скільки фото в папці (1.jpg … N.jpg)
        .room__details — прихований блок зі зручностями й підказкою.
      Адреса сторінки отримує #room-назва, тож посиланням на номер можна поділитися.
-     Кнопка «Забронювати» відкриває OtelMS з обраними датами (checkin, checkout). */
+     Кнопка «Забронювати» відкриває OtelMS лише з обраними датами (checkin, checkout),
+     без прив'язки до номера: гість обирає номер у списку вільних на сторінці OtelMS. */
   const modal = document.querySelector("[data-room-modal]");
   const roomCards = document.querySelectorAll(".room[data-room]");
 
@@ -453,7 +454,6 @@ document.addEventListener("DOMContentLoaded", () => {
       box.innerHTML = "";
       if (details) {
         details.querySelectorAll("ul").forEach((ul) => box.appendChild(ul.cloneNode(true)));
-        modal.querySelector("[data-room-hint]").textContent = details.querySelector(".room__hint")?.textContent || "";
       }
 
       lastFocus = document.activeElement;
