@@ -364,6 +364,7 @@
   gap: var(--gap);
   padding-inline: var(--edge);
   overflow-x: auto;
+  overscroll-behavior-x: contain; /* свайп стрічки не тягне всю сторінку */
   scroll-snap-type: x mandatory;
   scroll-padding-inline: var(--edge);
   scrollbar-width: none;
@@ -392,6 +393,33 @@
   overflow: hidden;
   aspect-ratio: 3 / 2;
   border-radius: var(--radius-photo);
+}
+
+/* Заглушка, поки немає нових фото номера (data-photos="0") */
+.room__placeholder {
+  display: grid;
+  place-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  background: var(--color-dark);
+  color: var(--color-on-dark);
+  text-align: center;
+}
+.room__placeholder span {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+.room__placeholder small {
+  font-size: var(--fs-small);
+  color: var(--color-on-dark-muted);
+}
+/* У вікні номера заглушка займає весь блок галереї */
+.room-modal__slides .room__placeholder {
+  flex: 0 0 100%;
+  min-height: 260px;
 }
 
 .room__media img {
@@ -514,6 +542,7 @@
   height: 100%;
   min-height: 0;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }
@@ -542,6 +571,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+/* Одне фото або заглушка — стрілки й лічильник не потрібні (атрибут hidden ставить JS) */
+.room-modal__gallery-nav[hidden] {
+  display: none;
 }
 .room-modal__gallery-nav .round-btn {
   border-color: var(--color-cream);
@@ -1100,6 +1133,7 @@ html.has-modal {
 .reviews__track {
   display: flex;
   overflow-x: auto;
+  overscroll-behavior-x: contain; /* свайп стрічки не тягне всю сторінку */
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   cursor: grab;

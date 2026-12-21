@@ -15,6 +15,16 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--header-height); /* щоб якорі не ховались під шапкою */
   -webkit-text-size-adjust: 100%;
+  /* Без наближення подвійним дотиком на телефоні (щипком наближати можна) */
+  touch-action: manipulation;
+}
+
+/* Сторінка не «гуляє» вбік: усе, що ширше за екран (фото з паралаксом,
+   бігучий рядок), обрізається. clip — не створює прокрутки, на відміну від hidden */
+html,
+body {
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -31,6 +41,16 @@ body {
 /* Коли відкрите мобільне меню — сторінка не прокручується */
 body.is-locked {
   overflow: hidden;
+}
+
+/* iPhone наближає сторінку, якщо поле має шрифт менше 16 px —
+   тому на телефонах поля дат і вибору завжди 16 px */
+@media (max-width: 900px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
 }
 
 img {

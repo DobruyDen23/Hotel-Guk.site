@@ -128,11 +128,8 @@
 
   <!--
     ФОТО
-    Зараз фото — тимчасові, з безкоштовного фотобанку Unsplash
-    (ліцензія дозволяє використання на сайті). Вони підвантажуються
-    за посиланням. Коли будуть власні фото — покладіть їх у папку
-    images/ і замініть src="https://images.unsplash.com/..." на
-    src="images/назва.jpg".
+    Усі фото власні й лежать у папці images/ (розкладені за блоками, див. CLAUDE.md).
+    Нові фото: до ~2000 px по довшій стороні, JPEG, до ~300 КБ.
   -->
 
   <main id="top">
@@ -367,10 +364,12 @@
         </article>
 
         <!-- Номер: Double · фото: images/rooms/double/ -->
-        <article class="room" data-room="double" data-photos="2" tabindex="0" role="button" aria-haspopup="dialog" aria-label="More about the Double room">
+        <article class="room" data-room="double" data-photos="0" tabindex="0" role="button" aria-haspopup="dialog" aria-label="More about the Double room">
           <div class="room__media">
-            <img class="photo" src="../images/rooms/double/1.jpg" alt="A double room with direct outdoor access" loading="lazy">
-            <img class="photo room__photo-alt" src="../images/rooms/double/2.jpg" alt="" loading="lazy">
+            <!-- Нові фото ще не надіслані: замість фото заглушка.
+                 Коли будуть фото — покласти 1.jpg … N.jpg і card-1.jpg, card-2.jpg у images/rooms/double/,
+                 повернути два <img> як у інших номерах і змінити data-photos. -->
+            <div class="room__placeholder"><span>GUK</span><small>New photos coming soon</small></div>
           </div>
           <div class="room__body">
             <h3>Double</h3>
@@ -471,10 +470,12 @@
         </article>
 
         <!-- Номер: Family Room · фото: images/rooms/family/ -->
-        <article class="room" data-room="family" data-photos="2" tabindex="0" role="button" aria-haspopup="dialog" aria-label="More about the Family Room room">
+        <article class="room" data-room="family" data-photos="0" tabindex="0" role="button" aria-haspopup="dialog" aria-label="More about the Family Room room">
           <div class="room__media">
-            <img class="photo" src="../images/rooms/family/1.jpg" alt="A two-room family room" loading="lazy">
-            <img class="photo room__photo-alt" src="../images/rooms/family/2.jpg" alt="" loading="lazy">
+            <!-- Нові фото ще не надіслані: замість фото заглушка.
+                 Коли будуть фото — покласти 1.jpg … N.jpg і card-1.jpg, card-2.jpg у images/rooms/family/,
+                 повернути два <img> як у інших номерах і змінити data-photos. -->
+            <div class="room__placeholder"><span>GUK</span><small>New photos coming soon</small></div>
           </div>
           <div class="room__body">
             <h3>Family Room</h3>
@@ -611,10 +612,12 @@
         </article>
 
         <!-- Номер: Мансардний · фото: images/rooms/attic/ -->
-        <article class="room" data-room="attic" data-photos="2" tabindex="0" role="button" aria-haspopup="dialog" aria-label="More about the Attic room">
+        <article class="room" data-room="attic" data-photos="0" tabindex="0" role="button" aria-haspopup="dialog" aria-label="More about the Attic room">
           <div class="room__media">
-            <img class="photo" src="../images/rooms/attic/1.jpg" alt="An attic room with wooden walls" loading="lazy">
-            <img class="photo room__photo-alt" src="../images/rooms/attic/2.jpg" alt="" loading="lazy">
+            <!-- Нові фото ще не надіслані: замість фото заглушка.
+                 Коли будуть фото — покласти 1.jpg … N.jpg і card-1.jpg, card-2.jpg у images/rooms/attic/,
+                 повернути два <img> як у інших номерах і змінити data-photos. -->
+            <div class="room__placeholder"><span>GUK</span><small>New photos coming soon</small></div>
           </div>
           <div class="room__body">
             <h3>Attic Room</h3>
@@ -643,10 +646,12 @@
         </article>
 
         <!-- Номер: Котедж повністю · фото: images/rooms/cottage/ -->
-        <article class="room" data-room="cottage" data-photos="2" tabindex="0" role="button" aria-haspopup="dialog" aria-label="More about the Entire cottage">
+        <article class="room" data-room="cottage" data-photos="0" tabindex="0" role="button" aria-haspopup="dialog" aria-label="More about the Entire cottage">
           <div class="room__media">
-            <img class="photo" src="../images/rooms/cottage/1.jpg" alt="A room in the cottage" loading="lazy">
-            <img class="photo room__photo-alt" src="../images/rooms/cottage/2.jpg" alt="" loading="lazy">
+            <!-- Нові фото ще не надіслані: замість фото заглушка.
+                 Коли будуть фото — покласти 1.jpg … N.jpg і card-1.jpg, card-2.jpg у images/rooms/cottage/,
+                 повернути два <img> як у інших номерах і змінити data-photos. -->
+            <div class="room__placeholder"><span>GUK</span><small>New photos coming soon</small></div>
           </div>
           <div class="room__body">
             <h3>Whole Cottage</h3>
@@ -803,7 +808,7 @@
          Стилі: css/home.css → «06. ПАНОРАМА»
          ===================================================== -->
     <section class="panorama">
-      <img class="panorama__bg photo" data-parallax src="https://images.unsplash.com/photo-1718668691088-ad203aff1f3e?auto=format&fit=crop&crop=entropy&w=2400&h=1500&q=80" alt="" loading="lazy">
+      <img class="panorama__bg photo" data-parallax src="../images/panorama/mountains-sunset.jpg" alt="Sunset over the mountains and Polianytsia" loading="lazy">
       <div class="container panorama__inner">
         <p class="panorama__quote reveal">Mountains all around.<br><em>Quiet within.</em></p>
       </div>
