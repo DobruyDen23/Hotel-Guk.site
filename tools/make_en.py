@@ -170,7 +170,6 @@ T = {
     'Номер із двома окремими ліжками': 'A room with two single beds',
     'Двомісний з окремим входом з вулиці': 'A double room with its own entrance from outside',
     '20 м² · 2 гостей · двоспальне або 2 окремі ліжка': '20 m² · 2 guests · double or 2 single beds',
-    'Двомісний номер з виходом на вулицю': 'A double room with direct outdoor access',
     'Двомісний номер у котеджі': 'A double room in the cottage',
     "20 м² · 2 гостей · дерев'яний інтер'єр": '20 m² · 2 guests · wooden interior',
     "Дерев'яний двомісний номер у котеджі": 'A wood-panelled double room in the cottage',
@@ -178,7 +177,6 @@ T = {
     '25 м² · 3 гостей · балкон': '25 m² · 3 guests · balcony',
     "Дві кімнати й балкон — для сім'ї": 'Two rooms and a balcony, made for families',
     '43 м² · 4 гостей · 2 кімнати': '43 m² · 4 guests · 2 rooms',
-    'Сімейний номер із двох кімнат': 'A two-room family room',
     'Дворівневий номер': 'A two-level room',
     '45–50 м² · 4 гостей · 2 поверхи': '45–50 m² · 4 guests · 2 levels',
     'Дворівневий номер зі сходами': 'A two-level room with a staircase',
@@ -191,11 +189,9 @@ T = {
     'Камін у люксі': 'The fireplace in the suite',
     '<h3>Мансардний</h3>': '<h3>Attic Room</h3>',
     'Затишний номер під дахом котеджу': 'A cosy room under the cottage roof',
-    "Мансардний номер з дерев'яними стінами": 'An attic room with wooden walls',
     '<h3>Котедж повністю</h3>': '<h3>Whole Cottage</h3>',
     'Цілий котедж із кухнею та каміном': 'The entire cottage, with a kitchen and fireplace',
     '180 м² · до 20 гостей · 8 кімнат': '180 m² · up to 20 guests · 8 rooms',
-    'Кімната в котеджі': 'A room in the cottage',
     'Місце спокою, де ранок починається <em>з туману</em> за вікном.': 'A place of calm, where mornings <em>begin with mist</em> at the window.',
     'Номери <em>та котедж на велику компанію</em>': 'Rooms <em>and a cottage for a big group</em>',
     'Кіновечір у конференц-залі': 'Movie night in the conference hall',
@@ -472,6 +468,8 @@ T = {
     'Знижка 10%</dd>': '10% discount</dd>',
     'Афіша <em>оновлюється</em>': 'New events <em>coming soon</em>',
     "Дерев'яна сауна, щоб прогрітися після схилів.": 'A wooden sauna to warm up after the slopes.',
+    '<small>Нові фото незабаром</small>': '<small>New photos coming soon</small>',
+    'Захід сонця над горами й Поляницею': 'Sunset over the mountains and Polianytsia',
 }
 
 found = {src: 0 for src in T}   # скільки разів фразу знайдено на всіх сторінках

@@ -145,19 +145,40 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* ---------- 6. ПАНЕЛЬ БРОНЮВАННЯ ----------
-     Не даємо обрати виїзд раніше заїзду. */
+     Дати рахуємо за МІСЦЕВИМ часом (toISOString дає UTC — після півночі
+     в Києві це ще «вчора», і можна було обрати минулу дату).
+     Одразу ставимо «сьогодні — завтра»: так календар на телефоні відкривається
+     з потрібного дня. Після вибору заїзду виїзд стає наступним днем. */
+  const localISO = (d) => {
+    const z = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
+    return z.toISOString().split("T")[0];
+  };
+  const addDays = (iso, n) => {
+    const [y, m, d] = iso.split("-").map(Number);
+    return localISO(new Date(y, m - 1, d + n));
+  };
+
+  // Пара полів «заїзд — виїзд»: використовується і тут, і у вікні номера (пункт 11)
+  const linkDates = (inDate, outDate) => {
+    const today = localISO(new Date());
+    inDate.min = today;
+    if (!inDate.value || inDate.value < today) inDate.value = today;
+    outDate.min = addDays(inDate.value, 1);
+    if (!outDate.value || outDate.value <= inDate.value) outDate.value = addDays(inDate.value, 1);
+
+    inDate.addEventListener("change", () => {
+      if (!inDate.value || inDate.value < today) inDate.value = today; // минулу дату не приймаємо
+      outDate.min = addDays(inDate.value, 1);
+      if (!outDate.value || outDate.value <= inDate.value) outDate.value = addDays(inDate.value, 1);
+    });
+    outDate.addEventListener("change", () => {
+      if (!outDate.value || outDate.value <= inDate.value) outDate.value = addDays(inDate.value, 1);
+    });
+  };
+
   const checkin = document.querySelector('.booking-bar input[name="checkin"]');
   const checkout = document.querySelector('.booking-bar input[name="checkout"]');
-
-  if (checkin && checkout) {
-    const today = new Date().toISOString().split("T")[0];
-    checkin.min = today;
-    checkout.min = today;
-    checkin.addEventListener("change", () => {
-      checkout.min = checkin.value || today;
-      if (checkout.value && checkout.value < checkin.value) checkout.value = "";
-    });
-  }
+  if (checkin && checkout) linkDates(checkin, checkout);
 
 
   /* ---------- 7. СТРІЧКИ НОМЕРІВ І ВІДГУКІВ: СТРІЛКИ + ПЕРЕТЯГУВАННЯ ----------
@@ -395,18 +416,8 @@ document.addEventListener("DOMContentLoaded", () => {
     let lastFocus = null;
     let openedByKeyboard = false; // відкрили клавішею Enter — тоді після закриття лишаємо рамку фокусу
 
-    // Дати: не раніше сьогодні, виїзд — після заїзду
-    const iso = (d) => d.toISOString().split("T")[0];
-    const today = iso(new Date());
-    inDate.min = today;
-    outDate.min = today;
-    inDate.addEventListener("change", () => {
-      if (!inDate.value) return;
-      const next = new Date(inDate.value);
-      next.setDate(next.getDate() + 1);
-      outDate.min = iso(next);
-      if (!outDate.value || outDate.value <= inDate.value) outDate.value = iso(next);
-    });
+    // Дати: та сама логіка, що й у панелі бронювання (пункт 6)
+    linkDates(inDate, outDate);
 
     // Лічильник фото «1 / 4»
     const updateCount = () => {
@@ -429,9 +440,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const openRoom = (card, updateHash = true) => {
       const slug = card.dataset.room;
-      const photos = parseInt(card.dataset.photos || "1", 10);
+      const photos = parseInt(card.dataset.photos ?? "1", 10);
       const title = card.querySelector("h3").textContent;
-      const alt = card.querySelector(".room__media img").getAttribute("alt") || title;
+      const alt = card.querySelector(".room__media img")?.getAttribute("alt") || title;
 
       // Галерея
       slidesBox.innerHTML = "";
@@ -440,7 +451,17 @@ document.addEventListener("DOMContentLoaded", () => {
         img.src = `${imgBase}${slug}/${n}.jpg`;
         img.alt = n === 1 ? alt : "";
         img.loading = n === 1 ? "eager" : "lazy";
+        // Старі маленькі фото (≈770 px) не розтягуємо на весь блок — показуємо повністю,
+        // щоб не були розмиті. Нові великі фото заповнюють блок (CSS: object-fit: cover).
+        img.addEventListener("load", () => {
+          if (Math.max(img.naturalWidth, img.naturalHeight) < 1200) img.classList.add("is-small");
+        });
         slidesBox.appendChild(img);
+      }
+      // Фото ще немає (data-photos="0") — показуємо ту саму заглушку, що й на картці
+      if (photos === 0) {
+        const ph = card.querySelector(".room__placeholder");
+        if (ph) slidesBox.appendChild(ph.cloneNode(true));
       }
       slidesBox.scrollLeft = 0;
       modal.querySelector(".room-modal__gallery-nav").hidden = photos < 2;
