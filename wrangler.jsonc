@@ -1,0 +1,10 @@
+// Налаштування Cloudflare Workers (статичний сайт без серверного коду).
+// Збірка: bash tools/build.sh → папка dist; публікація: npx wrangler deploy.
+// "name" має збігатися з назвою проєкту в Cloudflare.
+{
+  "name": "hotel-guk-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
