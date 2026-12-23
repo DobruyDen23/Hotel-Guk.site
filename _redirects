@@ -1,0 +1,37 @@
+# Переадресації для Cloudflare Pages (як у .htaccess для Apache).
+# Старі адреси WordPress → нові розділи й вікна номерів (301).
+/rooms              /#rooms                        301
+/rooms/             /#rooms                        301
+/prices             /#rooms                        301
+/prices/            /#rooms                        301
+/discounts          /#packages                     301
+/discounts/         /#packages                     301
+/all-inclusive      /#packages                     301
+/all-inclusive/     /#packages                     301
+/services           /spa.html                      301
+/services/          /spa.html                      301
+/photo              /#experiences                  301
+/photo/             /#experiences                  301
+/contacts           /#location                     301
+/contacts/          /#location                     301
+/double-new/        /#room-double-forest           301
+/double-twin-new/   /#room-twin-mountain           301
+/double-1/          /#room-double-street           301
+/double-cottage/    /#room-cottage-double-forest   301
+/triple-new/        /#room-triple                  301
+/family-room/       /#room-family                  301
+/duplex/            /#room-duplex                  301
+/quadruple/         /#room-quadruple               301
+/quadruple-2/       /#room-quadruple-balconies     301
+/suite/             /#room-suite                   301
+/cottage/           /#room-cottage                 301
+# Залишки WordPress → головна, старі карти сайту → наша
+/wp-admin/*         /                              301
+/wp-content/*       /                              301
+/wp-includes/*      /                              301
+/wp-login.php       /                              301
+/author/*           /                              301
+/feed/*             /                              301
+/page-sitemap.xml   /sitemap.xml                   301
+/fusion_tb_category-sitemap.xml  /sitemap.xml      301
+/sitemap_index.xml  /sitemap.xml                   301
