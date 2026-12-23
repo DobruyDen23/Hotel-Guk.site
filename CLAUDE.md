@@ -160,13 +160,13 @@ images/             — фото, розкладені за категоріям
   лише з датами: `?checkin=РРРР-ММ-ДД&checkout=…`. Прив'язки до конкретного номера немає
   (так вирішив власник: з прив'язкою працювало некоректно) — номер гість обирає в OtelMS.
 
-## Хостинг — Cloudflare Pages
+## Хостинг — Cloudflare
 
-- Сайт публікується на **Cloudflare Pages** з гілки `main` (безкоштовно, SSL автоматично,
+- Сайт публікується на **Cloudflare Workers** (проєкт `hotel-guk-site`, файл `wrangler.jsonc`) з гілки `main` (безкоштовно, SSL автоматично,
   оновлюється сам після злиття PR). Домен guk-polyanica.com.ua (реєстратор — кабінет власника,
   NS — Cloudflare). Ukrnames (cPanel) відмовились: там немає безкоштовного SSL.
 - Налаштування проєкту в Cloudflare: Build command `bash tools/build.sh`,
-  Build output directory `dist`. Скрипт копіює лише файли сайту.
+  Deploy command `npx wrangler deploy` (папка `dist` вказана у `wrangler.jsonc`). Скрипт копіює лише файли сайту.
   Нова папка чи файл у корені сайту — додайте в список у `tools/build.sh`.
 - `_redirects` — переадресація старих адрес WordPress (/rooms/, /contacts/, /duplex/ …)
   на розділи й вікна номерів. Новий розділ чи номер замість старої сторінки — оновіть.
