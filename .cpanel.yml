@@ -1,0 +1,8 @@
+# Викладка сайту з GitHub у cPanel (Git Version Control → Deploy HEAD Commit).
+# Копіює лише файли сайту в public_html; службові (tools, CLAUDE.md) не копіює.
+# Якщо логін cPanel інший — замініть шлях у DEPLOYPATH (видно в cPanel, «Домашній каталог»).
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=$HOME/public_html/
+    - /bin/cp -R index.html restaurant.html spa.html events.html .htaccess robots.txt sitemap.xml css js fonts images en $DEPLOYPATH

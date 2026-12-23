@@ -1,0 +1,64 @@
+# =====================================================
+# .htaccess — налаштування для хостингу Ukrnames (Apache, cPanel)
+# На GitHub Pages цей файл ні на що не впливає.
+# =====================================================
+
+Options -Indexes
+DirectoryIndex index.html
+AddDefaultCharset UTF-8
+
+RewriteEngine On
+
+# ---------- 1. Завжди https і без www ----------
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://guk-polyanica.com.ua%{REQUEST_URI} [R=301,L,NE]
+
+# ---------- 2. Старі адреси (WordPress) → нові розділи ----------
+# Щоб посилання з Google, Booking і соцмереж не вели на помилку.
+# [NE] — щоб знак # не перетворювався на %23.
+RewriteRule ^rooms/?$          /#rooms        [R=301,L,NE]
+RewriteRule ^prices/?$         /#rooms        [R=301,L,NE]
+RewriteRule ^discounts/?$      /#packages     [R=301,L,NE]
+RewriteRule ^all-inclusive/?$  /#packages     [R=301,L,NE]
+RewriteRule ^services/?$       /spa.html      [R=301,L]
+RewriteRule ^photo/?$          /#experiences  [R=301,L,NE]
+RewriteRule ^contacts/?$       /#location     [R=301,L,NE]
+
+# Старі сторінки номерів → вікно номера на головній
+RewriteRule ^double-new/?$       /#room-double-forest          [R=301,L,NE]
+RewriteRule ^double-twin-new/?$  /#room-twin-mountain          [R=301,L,NE]
+RewriteRule ^double-1/?$         /#room-double-street          [R=301,L,NE]
+RewriteRule ^double-cottage/?$   /#room-cottage-double-forest  [R=301,L,NE]
+RewriteRule ^triple-new/?$       /#room-triple                 [R=301,L,NE]
+RewriteRule ^family-room/?$      /#room-family                 [R=301,L,NE]
+RewriteRule ^duplex/?$           /#room-duplex                 [R=301,L,NE]
+RewriteRule ^quadruple/?$        /#room-quadruple              [R=301,L,NE]
+RewriteRule ^quadruple-2/?$      /#room-quadruple-balconies    [R=301,L,NE]
+RewriteRule ^suite/?$            /#room-suite                  [R=301,L,NE]
+RewriteRule ^cottage/?$          /#room-cottage                [R=301,L,NE]
+
+# Залишки WordPress (адмінка, автор, карти сайту, старі фото) → головна
+RewriteRule ^(wp-admin|wp-login\.php|wp-content|wp-includes|author|feed|xmlrpc\.php)(/.*)?$ / [R=301,L]
+# старі карти сайту WordPress → наша sitemap.xml
+RewriteRule ^[a-z_-]+-sitemap\.xml$ /sitemap.xml [R=301,L]
+RewriteRule ^sitemap_index\.xml$ /sitemap.xml [R=301,L]
+
+# ---------- 3. Службові файли репозиторію не показуємо ----------
+RedirectMatch 404 ^/(\.git|tools|CLAUDE\.md|README\.md|\.cpanel\.yml)
+
+# ---------- 4. Стиснення й кешування (сайт швидше відкривається) ----------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType video/mp4 "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
