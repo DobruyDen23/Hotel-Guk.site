@@ -231,7 +231,6 @@ T = {
     'Кухня-вітальня в котеджі': 'The kitchen and living room in the cottage',
     'alt="Люкс із каміном"': 'alt="The suite with a fireplace"',
     'alt="Сімейний номер"': 'alt="The family room"',
-    'Ціну уточнюйте за телефоном': 'Please call for the price',
     "Чотиримісний номер під дерев'яним дахом": 'A room for four under a wooden roof',
     'Чотиримісний номер під дахом': 'A room for four under the roof',
     # ---------- 10. Відгуки ----------
