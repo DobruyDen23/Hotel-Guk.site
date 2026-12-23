@@ -160,16 +160,18 @@ images/             — фото, розкладені за категоріям
   лише з датами: `?checkin=РРРР-ММ-ДД&checkout=…`. Прив'язки до конкретного номера немає
   (так вирішив власник: з прив'язкою працювало некоректно) — номер гість обирає в OtelMS.
 
-## Хостинг (переїзд на Ukrnames)
+## Хостинг — Cloudflare Pages
 
-- План: тариф «Перший SSD» на ukrnames.com (cPanel, Apache), домен guk-polyanica.com.ua.
-  Зараз на домені старий сайт на WordPress; GitHub Pages — робоча копія.
-- `.htaccess` — https і адреса без www, переадресація старих адрес WordPress
-  (/rooms/, /prices/, /contacts/, /duplex/ …) на розділи й вікна номерів, кеш і стиснення.
-  Новий розділ чи номер замість старої сторінки — оновіть переадресацію.
-- `.cpanel.yml` — викладка з GitHub через cPanel → Git Version Control (копіює лише файли сайту).
-  Нова папка чи файл у корені сайту — додайте в список у `.cpanel.yml`.
-- `sitemap.xml` і `robots.txt` — для Google. Нова сторінка — додайте в `sitemap.xml`.
+- Сайт публікується на **Cloudflare Pages** з гілки `main` (безкоштовно, SSL автоматично,
+  оновлюється сам після злиття PR). Домен guk-polyanica.com.ua (реєстратор — кабінет власника,
+  NS — Cloudflare). Ukrnames (cPanel) відмовились: там немає безкоштовного SSL.
+- Налаштування проєкту в Cloudflare: Build command `bash tools/build.sh`,
+  Build output directory `dist`. Скрипт копіює лише файли сайту.
+  Нова папка чи файл у корені сайту — додайте в список у `tools/build.sh`.
+- `_redirects` — переадресація старих адрес WordPress (/rooms/, /contacts/, /duplex/ …)
+  на розділи й вікна номерів. Новий розділ чи номер замість старої сторінки — оновіть.
+- `_headers` — кешування. `sitemap.xml` і `robots.txt` — для Google (нова сторінка → у sitemap).
+- `.htaccess` і `.cpanel.yml` — запасний варіант для хостингу з Apache/cPanel (не використовуються).
 
 ## Тимчасове
 
