@@ -406,7 +406,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const roomCards = document.querySelectorAll(".room[data-room]");
 
   if (modal && roomCards.length) {
-    const BOOKING_URL = "https://book-guk.otelms.com/bookit_c2/step1";
+    const BOOKING_URL = "https://booking-online-24.otelms.com/hotel/J5f6pn1U";
     const slidesBox = modal.querySelector("[data-room-slides]");
     const countBox = modal.querySelector("[data-room-count]");
     const bookForm = modal.querySelector("[data-room-book]");
