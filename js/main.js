@@ -256,10 +256,13 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     };
 
-    // Який слайд зараз видно: поява картки
+    const countBox = document.querySelector("[data-reviews-count]");
+
+    // Який слайд зараз видно: поява картки й лічильник «3 / 20»
     const markActive = () => {
       index = Math.round(reviewsTrack.scrollLeft / reviewsTrack.clientWidth);
       slides.forEach((s, i) => s.classList.toggle("is-active", i === index));
+      if (countBox) countBox.textContent = `${index + 1} / ${slides.length}`;
     };
     let scrollTimer;
     reviewsTrack.addEventListener("scroll", () => {
@@ -268,8 +271,24 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     markActive();
 
-    document.querySelector("[data-reviews-prev]")?.addEventListener("click", () => goTo(index - 1));
-    document.querySelector("[data-reviews-next]")?.addEventListener("click", () => goTo(index + 1));
+    // Стрілки: угорі (комп'ютер) і під слайдом (телефон)
+    document.querySelectorAll("[data-reviews-prev]").forEach((b) => b.addEventListener("click", () => goTo(index - 1)));
+    document.querySelectorAll("[data-reviews-next]").forEach((b) => b.addEventListener("click", () => goTo(index + 1)));
+
+    // Свайп на телефоні: на телефоні стрічка не гортається сама (overflow-x: hidden,
+    // touch-action: pan-y — щоб вертикальний скрол сторінки працював вільно),
+    // тому чіткий рух пальцем вбік перемикає слайд тут
+    let touchX = 0;
+    let touchY = 0;
+    reviewsTrack.addEventListener("touchstart", (e) => {
+      touchX = e.touches[0].clientX;
+      touchY = e.touches[0].clientY;
+    }, { passive: true });
+    reviewsTrack.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - touchX;
+      const dy = e.changedTouches[0].clientY - touchY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) goTo(index + (dx < 0 ? 1 : -1));
+    }, { passive: true });
 
     // Стрілки клавіатури, коли стрічка у фокусі
     reviewsTrack.addEventListener("keydown", (e) => {
