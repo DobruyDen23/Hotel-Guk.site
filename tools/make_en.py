@@ -25,8 +25,8 @@ PAGES = ["index.html", "restaurant.html", "spa.html", "events.html"]
 T = {
     'Камінна зала з кріслами й лижним спорядженням': 'The fireplace hall with armchairs and ski gear',
     'Камінна зала · після катання': 'The fireplace hall · after a day on the slopes',
-    'Готель «Гук» — номери та котеджі за 1 км від Буковелю': 'Hotel GUK — rooms and cottages 1 km from Bukovel',
-    'Готель і котеджі в Поляниці, за кілометр від підйомників Буковеля. Ресторан карпатської кухні, басейн, сауна, джакузі, мангальна зона.': 'A hotel and cottages in Polianytsia, a kilometre from the Bukovel ski lifts. Carpathian restaurant, pool, sauna, jacuzzi and barbecue area.',
+    'Готель «Гук» — номери та котедж за 2,5 км від Буковеля': 'Hotel GUK — rooms and a cottage 2.5 km from Bukovel',
+    'Готель і котедж у Поляниці, за 2,5 км від підйомників Буковеля. Ресторан карпатської кухні, басейн, сауна, джакузі, мангальна зона.': 'A hotel and cottage in Polianytsia, 2.5 km from the Bukovel ski lifts. Carpathian restaurant, pool, sauna, jacuzzi and barbecue area.',
     'Готель GUK — на початок сторінки': 'Hotel GUK — back to top',
     'Головне меню': 'Main menu',
     'Мова сайту': 'Site language',
