@@ -1304,6 +1304,41 @@ html.has-modal {
   }
 }
 
+/* Панель гортання під каруселлю — лише на телефоні й планшеті */
+.reviews__pager {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  /* Стрічка не гортається пальцем як звичайний скрол — інакше на телефоні
+     вона «перехоплює» вертикальний рух і сторінку важко прогорнути нижче.
+     Гортаємо стрілками під слайдом або чітким свайпом вбік (js/main.js, пункт 7б). */
+  .reviews__track {
+    overflow-x: hidden;
+    scroll-snap-type: none;
+    touch-action: pan-y;
+    cursor: auto;
+  }
+  .reviews__pager {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 24px;
+  }
+  .reviews__count {
+    min-width: 64px;
+    color: var(--color-on-dark);
+    font-size: var(--fs-small);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Верхні стрілки не потрібні — є нижні, біля слайда */
+  .reviews__aside .rooms__nav {
+    display: none;
+  }
+}
+
 @media (max-width: 760px) {
   .reviews__head {
     flex-direction: column;
