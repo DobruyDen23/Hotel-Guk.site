@@ -457,8 +457,51 @@ document.addEventListener("DOMContentLoaded", () => {
     modal.querySelector("[data-room-photo-prev]").addEventListener("click", () => goPhoto(-1));
     modal.querySelector("[data-room-photo-next]").addEventListener("click", () => goPhoto(1));
 
+    // Посилання на відкритий номер: …/index.html#room-duplex (у англійській версії — …/en/…)
+    const shareBtn = modal.querySelector("[data-room-share]");
+    const shareText = modal.querySelector("[data-room-share-text]");
+    const shareLabel = shareText?.textContent;
+    let currentSlug = "";
+    const roomUrl = () => `${location.origin}${location.pathname}#room-${currentSlug}`;
+
+    const showCopied = () => {
+      shareBtn.classList.add("is-done");
+      shareText.textContent = shareBtn.dataset.done;
+      setTimeout(() => {
+        shareBtn.classList.remove("is-done");
+        shareText.textContent = shareLabel;
+      }, 2200);
+    };
+
+    shareBtn?.addEventListener("click", async () => {
+      const url = roomUrl();
+      // Телефон: системне меню «Поділитися» (Viber, Telegram, Instagram…)
+      if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
+        try {
+          await navigator.share({ title: modal.querySelector("[data-room-title]").textContent, url });
+          return;
+        } catch (err) {
+          if (err.name === "AbortError") return; // гість сам закрив меню
+        }
+      }
+      // Комп'ютер: копіюємо в буфер обміну
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch {
+        // Запасний варіант для старих браузерів
+        const tmp = document.createElement("input");
+        tmp.value = url;
+        modal.appendChild(tmp);
+        tmp.select();
+        document.execCommand("copy");
+        tmp.remove();
+      }
+      showCopied();
+    });
+
     const openRoom = (card, updateHash = true) => {
       const slug = card.dataset.room;
+      currentSlug = slug;
       const photos = parseInt(card.dataset.photos ?? "1", 10);
       const title = card.querySelector("h3").textContent;
       const alt = card.querySelector(".room__media img")?.getAttribute("alt") || title;
@@ -555,6 +598,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const card = m && document.querySelector(`.room[data-room="${m[1]}"]`);
       if (card && !modal.open) {
         openedByKeyboard = false;
+        // Під вікном сторінка вже стоїть на цьому номері — після закриття гість бачить його картку
+        card.scrollIntoView({ block: "center", inline: "center" });
         openRoom(card, false);
       }
     };

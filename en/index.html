@@ -782,6 +782,11 @@
             <span class="label">02 · Rooms</span>
             <h3 class="room-modal__title" id="room-modal-title" data-room-title></h3>
             <p class="room-modal__desc" data-room-desc></p>
+            <!-- Посилання на цей номер (…/#room-назва): копіюється або, на телефоні, відкриває «Поділитися» -->
+            <button class="room-modal__share" type="button" data-room-share data-done="Link copied">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>
+              <span data-room-share-text>Copy link to this room</span>
+            </button>
             <div data-room-details></div>
             <p class="room-modal__price" data-room-price></p>
 
