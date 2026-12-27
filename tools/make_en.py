@@ -236,6 +236,8 @@ T = {
     '07 · Відгуки': '07 · Reviews',
     'Гості скажуть <em>краще</em> за нас': 'Our guests <em>say it</em> best',
     'Попередній відгук': 'Previous review',
+    'data-done="Посилання скопійовано"': 'data-done="Link copied"',
+    'Скопіювати посилання на номер': 'Copy link to this room',
     'aria-label="Гортання відгуків"': 'aria-label="Browse reviews"',
     'Наступний відгук': 'Next review',
     'Відгуки — гортайте вбік': 'Reviews — scroll sideways',
